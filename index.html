@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Students Registration & Payment Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <!-- html2canvas library for receipt image download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg-gradient-1: #fbfbfd;
+            --bg-gradient-2: #f5f5f7;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-focus: #0071e3;
+            --radius-sm: 14px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+            --shadow-liquid: 0 20px 40px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+            --transition-liquid: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 12px;
+        }
+
+        .main-container {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-liquid);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            transition: var(--transition-liquid);
+        }
+
+        .header-section {
+            padding: 28px 24px 20px 24px;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-section h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .form-body {
+            padding: 24px 20px;
+        }
+
+        .form-section {
+            display: block;
+        }
+
+        .form-section.hidden {
+            display: none !important;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        label svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--accent-blue);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            text-transform: uppercase;
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--text-main);
+            transition: var(--transition-liquid);
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            background-color: #ffffff;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 12px;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 84px;
+        }
+
+        .apple-toggle-group {
+            display: flex;
+            background: rgba(120, 120, 128, 0.12);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+            position: relative;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+
+        .apple-toggle-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            z-index: 2;
+            transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+        }
+
+        .apple-toggle-option.active {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .apple-toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            height: calc(100% - 6px);
+            background: #ffffff;
+            border-radius: 11px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .apple-toggle-slider-3 {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: calc(33.33% - 2px);
+            height: calc(100% - 6px);
+            background: #ffffff;
+            border-radius: 11px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .parent-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: var(--transition-liquid);
+        }
+
+        .parent-input-wrapper:focus-within {
+            background-color: #ffffff;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+        }
+
+        .prefix-badge {
+            padding: 0 0 0 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff3b30;
+            white-space: nowrap;
+            display: none;
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .parent-input-wrapper input {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            padding-left: 10px !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .dob-container {
+            display: grid;
+            grid-template-columns: 0.8fr 1.4fr 1fr;
+            gap: 8px;
+        }
+
+        .age-notice {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        .file-drop-zone {
+            border: 2px dashed rgba(0, 113, 227, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 18px 12px;
+            text-align: center;
+            background-color: rgba(245, 245, 247, 0.6);
+            cursor: pointer;
+            transition: var(--transition-liquid);
+        }
+
+        .file-drop-zone:hover {
+            border-color: var(--accent-blue);
+            background-color: rgba(0, 113, 227, 0.03);
+        }
+
+        .file-drop-zone p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-drop-zone span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .auto-fill-notice {
+            background-color: rgba(0, 113, 227, 0.05);
+            border-left: 3.5px solid var(--accent-blue);
+            padding: 12px 14px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-top: 6px;
+            transition: var(--transition-liquid);
+        }
+
+        .payment-box {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .fee-display {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 6px 0;
+        }
+
+        .timer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 59, 48, 0.08);
+            color: #ff3b30;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .timer-badge svg {
+            width: 14px;
+            height: 14px;
+            stroke: #ff3b30;
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .qr-container {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 12px;
+        }
+
+        .qr-container img {
+            width: 180px;
+            height: 180px;
+            display: block;
+        }
+
+        .upi-caption {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            background: rgba(0, 113, 227, 0.06);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .upi-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .upi-btn {
+            padding: 12px 8px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: var(--transition-liquid);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .upi-btn:hover {
+            border-color: var(--accent-blue);
+            background: rgba(0,113,227,0.02);
+        }
+
+        /* --- STYLED THERMAL RECEIPT CARD --- */
+        .thermal-receipt {
+            background: #ffffff;
+            color: #111111;
+            font-family: 'Courier Prime', Courier, monospace;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto 24px auto;
+            padding: 28px 24px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: left;
+            position: relative;
+        }
+
+        .receipt-top-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .receipt-top-subtitle {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            margin-bottom: 4px;
+            color: #333333;
+        }
+
+        .receipt-school-name {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .receipt-session-line {
+            text-align: center;
+            font-size: 11px;
+            color: #555555;
+            margin-bottom: 16px;
+        }
+
+        .receipt-dashed-divider {
+            border: none;
+            border-top: 1px dashed #999999;
+            margin: 12px 0;
+        }
+
+        .receipt-line-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 4px 0;
+            gap: 12px;
+        }
+
+        .receipt-line-item span:first-child {
+            color: #444444;
+            white-space: nowrap;
+        }
+
+        .receipt-line-item span:last-child {
+            font-weight: 700;
+            text-align: right;
+            color: #111111;
+        }
+
+        .receipt-table-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 0 4px 0;
+        }
+
+        .receipt-solid-divider {
+            border: none;
+            border-top: 1.5px solid #111111;
+            margin: 6px 0 10px 0;
+        }
+
+        .receipt-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 6px 0;
+            margin-top: 4px;
+        }
+
+        .receipt-words-row {
+            font-size: 10.5px;
+            font-style: italic;
+            color: #333333;
+            margin-bottom: 14px;
+        }
+
+        .barcode-section {
+            text-align: center;
+            margin: 16px 0 8px 0;
+        }
+
+        .barcode-svg {
+            width: 220px;
+            height: 50px;
+            display: inline-block;
+        }
+
+        .barcode-text {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            margin-top: 2px;
+            color: #333333;
+        }
+
+        .verified-badge-box {
+            background: #eef2fd;
+            border: 1px solid #d0d7ee;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #3b5998;
+            letter-spacing: 0.02em;
+            margin-top: 14px;
+        }
+        /* ------------------------------------------------ */
+
+        .success-animation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .checkmark-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(52, 168, 83, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .checkmark {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: #34a853;
+            stroke-miterlimit: 10;
+            animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
+        }
+
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            stroke: #34a853;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.5s forwards;
+        }
+
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition-liquid);
+            text-align: center;
+            border: none;
+            letter-spacing: -0.01em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn-back {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--text-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0071e3 0%, #0077ed 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(0, 113, 227, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: -0.01em;
+            font-weight: 400;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3.5px solid rgba(0, 113, 227, 0.15);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 0.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 8px 6px; }
+            .form-body { padding: 20px 14px; }
+            .header-section { padding: 20px 14px; }
+            .form-row { grid-template-columns: 1fr; gap: 20px; }
+            .upi-apps-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p id="loadingStatusText" style="font-size: 14px; font-weight: 500; color: var(--text-main);">Please wait Uploading Files..</p>
+    </div>
+
+    <div class="main-container">
+        <div class="header-section">
+            <h1 id="screenTitle">New Students Registration</h1>
+        </div>
+
+        <!-- SCREEN 1: PERSONAL & ACADEMIC DETAILS -->
+        <div id="screen1" class="form-body form-section">
+            <form id="registrationForm1" onsubmit="goToScreen2(event)">
+                <div class="form-group">
+                    <label for="institution">
+                        <svg viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg>
+                        Select Institution / School *
+                    </label>
+                    <select id="institution" required onchange="calculateFee()">
+                        <option value="" disabled selected>-- Select School –</option>
+                        <option value="South Point Visual & Performing Arts School">South Point Visual & Performing Arts School</option>
+                        <option value="Sitroban Art Academy">Sitroban Art Academy</option>
+                        <option value="Puthichitra School Of Fine Arts & Crafts">Puthichitra School Of Fine Arts & Crafts</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentName">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        Student Name *
+                    </label>
+                    <input type="text" id="studentName" placeholder="ENTER STUDENT NAME" oninput="convertToUppercase(this)" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>
+                            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Father's / Guardian's Name *
+                        </label>
+                        <div class="apple-toggle-group" id="fatherToggleGroup">
+                            <div class="apple-toggle-slider" id="fatherSlider"></div>
+                            <div class="apple-toggle-option active" onclick="setParentStatus('father', 'alive')">Alive</div>
+                            <div class="apple-toggle-option" onclick="setParentStatus('father', 'late')">Late</div>
+                        </div>
+                        <div class="parent-input-wrapper">
+                            <span class="prefix-badge" id="fatherPrefix">LATE</span>
+                            <input type="text" id="fatherName" placeholder="ENTER FATHER'S NAME" oninput="convertToUppercase(this)" required>
+                        </div>
+                        <input type="hidden" id="fatherStatus" value="Alive">
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>
+                            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Mother's Name *
+                        </label>
+                        <div class="apple-toggle-group" id="motherToggleGroup">
+                            <div class="apple-toggle-slider" id="motherSlider"></div>
+                            <div class="apple-toggle-option active" onclick="setParentStatus('mother', 'alive')">Alive</div>
+                            <div class="apple-toggle-option" onclick="setParentStatus('mother', 'late')">Late</div>
+                        </div>
+                        <div class="parent-input-wrapper">
+                            <span class="prefix-badge" id="motherPrefix">LATE</span>
+                            <input type="text" id="motherName" placeholder="ENTER MOTHER'S NAME" oninput="convertToUppercase(this)" required>
+                        </div>
+                        <input type="hidden" id="motherStatus" value="Alive">
+                    </div>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="address">
+                        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Full Address *
+                    </label>
+                    <textarea id="address" placeholder="ENTER COMPLETE RESIDENTIAL ADDRESS" oninput="convertToUppercase(this)" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="pincode">
+                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+                            Pincode * (6 Digits)
+                        </label>
+                        <input type="text" id="pincode" placeholder="6 DIGIT PINCODE" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="mobile">
+                            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            Student Mobile (WhatsApp) *
+                        </label>
+                        <input type="text" id="mobile" placeholder="10 DIGIT NUMBER" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" required>
+                    </div>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Date of Birth *
+                    </label>
+                    <div class="dob-container">
+                        <select id="dobDay" required onchange="calculateAge()">
+                            <option value="" disabled selected>Day</option>
+                        </select>
+                        <select id="dobMonth" required onchange="calculateAge()">
+                            <option value="" disabled selected>Month</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                        </select>
+                        <select id="dobYear" required onchange="calculateAge()">
+                            <option value="" disabled selected>Year</option>
+                        </select>
+                    </div>
+                    <div id="ageDisplay" class="age-notice"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                            Sex *
+                        </label>
+                        <div class="apple-toggle-group" id="sexToggleGroup">
+                            <div class="apple-toggle-slider-3" id="sexSlider"></div>
+                            <div class="apple-toggle-option active" onclick="setSex('Male')">Male</div>
+                            <div class="apple-toggle-option" onclick="setSex('Female')">Female</div>
+                            <div class="apple-toggle-option" onclick="setSex('Other')">Other</div>
+                        </div>
+                        <input type="hidden" id="sex" value="Male" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="nationality">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            Nationality *
+                        </label>
+                        <select id="nationality" required>
+                            <option value="Indian" selected>Indian</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="motherTongue">
+                        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        Mother Tongue *
+                    </label>
+                    <select id="motherTongue" required>
+                        <option value="" disabled selected>-- Select Mother Tongue –</option>
+                        <option value="Assamese">Assamese</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Bodo">Bodo</option>
+                        <option value="Dogri">Dogri</option>
+                        <option value="English">English</option>
+                        <option value="Gujarati">Gujarati</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Kashmiri">Kashmiri</option>
+                        <option value="Konkani">Konkani</option>
+                        <option value="Maithili">Maithili</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Manipuri (Meitei)">Manipuri (Meitei)</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Nepali">Nepali</option>
+                        <option value="Odia">Odia</option>
+                        <option value="Punjabi">Punjabi</option>
+                        <option value="Sanskrit">Sanskrit</option>
+                        <option value="Santali">Santali</option>
+                        <option value="Sindhi">Sindhi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="qualification">
+                            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                            Educational Qualification *
+                        </label>
+                        <select id="qualification" required onchange="updateFineArtsClass()">
+                            <option value="" disabled selected>-- Select Qualification –</option>
+                            <option value="Below Class I">Below Class I</option>
+                            <option value="Class I">Class I</option>
+                            <option value="Class II">Class II</option>
+                            <option value="Class III">Class III</option>
+                            <option value="Class IV">Class IV</option>
+                            <option value="Class V">Class V</option>
+                            <option value="Class VI">Class VI</option>
+                            <option value="Class VII">Class VII</option>
+                            <option value="Class VIII">Class VIII</option>
+                            <option value="Class IX">Class IX</option>
+                            <option value="Class X (Secondary / Matriculation)">Class X (Secondary / Matriculation)</option>
+                            <option value="Class XI">Class XI</option>
+                            <option value="Class XII (Higher Secondary / Senior Secondary)">Class XII (Higher Secondary / Senior Secondary)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="subject">
+                            <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c0-1.5.5-3 2-3s3 1.5 3 3a10 10 0 0 0 5-8.5C22 6.5 17.5 2 12 2z"/></svg>
+                            Subject *
+                        </label>
+                        <select id="subject" required>
+                            <option value="Fine Arts (Painting)" selected>Fine Arts (Painting)</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        Appearing Fine Arts Class (Auto-mapped)
+                    </label>
+                    <div class="auto-fill-notice" id="fineArtsClassDisplay">Select educational qualification above to map appropriate Fine Arts class.</div>
+                    <input type="hidden" id="fineArtsClass" value="">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>
+                            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            Passport Photograph *
+                        </label>
+                        <div class="file-drop-zone" onclick="document.getElementById('photoInput').click()">
+                            <span>Click or tap to upload</span>
+                            <p id="photoName">No file chosen</p>
+                            <input type="file" id="photoInput" accept="image/*" required onchange="updateFileName('photoInput', 'photoName')">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label>
+                            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                            Birth Certificate *
+                        </label>
+                        <div class="file-drop-zone" onclick="document.getElementById('certInput').click()">
+                            <span>Click or tap to upload</span>
+                            <p id="certName">No file chosen</p>
+                            <input type="file" id="certInput" accept=".pdf,image/*" required onchange="updateFileName('certInput', 'certName')">
+                        </div>
+                    </div>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Previous Mark sheet / Certificate (If any)
+                    </label>
+                    <div class="file-drop-zone" onclick="document.getElementById('prevInput').click()">
+                        <span>Optional document</span>
+                        <p id="prevName">Click or tap to upload</p>
+                        <input type="file" id="prevInput" accept=".pdf,image/*" onchange="updateFileName('prevInput', 'prevName')">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-back" onclick="resetForm()">
+                        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Proceed to Payment
+                        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SCREEN 2: PAYMENT GATEWAY -->
+        <div id="screen2" class="form-body form-section hidden">
+            <div class="payment-box">
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 4px;">Payable Fee Amount</p>
+                <div class="fee-display" id="displayFeeAmount">₹0.00</div>
+                
+                <div class="timer-badge" id="timerBadge">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Time Remaining: <span id="timerCountdown">10:00</span>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main);" id="payStudentNameDisplay">-</div>
+                    <div style="font-size: 12px; color: var(--text-secondary);" id="payFineArtsClassDisplay">-</div>
+                </div>
+
+                <div class="qr-container">
+                    <img id="dynamicQR" src="" alt="UPI QR Code">
+                </div>
+                <div>
+                    <span class="upi-caption">UPI ID: sdarpan128@oksbi</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Scan with any UPI App (SBI Pay, Google Pay, PhonePe, Paytm)</p>
+                
+                <div class="upi-apps-grid">
+                    <a id="gpayLink" href="#" class="upi-btn" target="_blank">Google Pay</a>
+                    <a id="phonepeLink" href="#" class="upi-btn" target="_blank">PhonePe</a>
+                    <a id="paytmLink" href="#" class="upi-btn" target="_blank">Paytm</a>
+                </div>
+            </div>
+
+            <form id="paymentProofForm" onsubmit="submitRegistration(event)">
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        Upload Payment Proof (Screenshot / Receipt) *
+                    </label>
+                    <div class="file-drop-zone" onclick="document.getElementById('proofInput').click()">
+                        <span>Click or tap to upload proof</span>
+                        <p id="proofName">Mandatory to proceed</p>
+                        <input type="file" id="proofInput" accept="image/*,.pdf" required onchange="updateFileName('proofInput', 'proofName')">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-back" onclick="switchScreen(1)">
+                        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        Back
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Verify & Submit
+                        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SCREEN 3: SUCCESS & RECEIPT GENERATION -->
+        <div id="screen3" class="form-body form-section hidden" style="text-align: center;">
+            <div class="success-animation-container">
+                <div class="checkmark-circle">
+                    <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 600; color: #34a853; margin-bottom: 4px;">Registration & Payment Successful!</h3>
+                <p style="font-size: 13px; color: var(--text-secondary);">Your application and payment proof have been successfully recorded.</p>
+            </div>
+
+            <!-- THERMAL RECEIPT CARD -->
+            <div id="receiptCard" class="thermal-receipt">
+                <div class="receipt-top-title">EXAMINATION FEE RECEIPT</div>
+                <div class="receipt-top-subtitle">ANNUAL PRACTICAL FINE ARTS (PAINTING) EXAMINATION</div>
+                <div id="receiptSchool" class="receipt-school-name">Puthichitra School Of Fine Arts & Crafts</div>
+                <div class="receipt-session-line">Session 2026-27 | Darpan Sukla</div>
+                <hr class="receipt-dashed-divider">
+
+                <div class="receipt-line-item">
+                    <span>Receipt No:</span>
+                    <span id="receiptId">FA-EX-2026-27-839166</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Date & Time:</span>
+                    <span id="receiptDateTime">17/08/2026, 6:25:17 PM</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Student Name:</span>
+                    <span id="receiptStudentName">ANSHIKA DEY</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Father's/Guardian:</span>
+                    <span id="receiptFatherName">SUKUMAR DEY</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>WhatsApp Mobile:</span>
+                    <span id="receiptMobile">847206XXXX</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Class Enrolled:</span>
+                    <span id="receiptFineArtsClass" style="text-align: right;">Chitra Bhushan Part-1 (1st Year)</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Payment Mode:</span>
+                    <span style="color: #0056b3;">Online Payment Mode</span>
+                </div>
+                <div class="receipt-line-item">
+                    <span>Payment Status:</span>
+                    <span style="color: #1b8a36; font-weight: 700;">VERIFIED / PAID</span>
+                </div>
+
+                <hr class="receipt-dashed-divider">
+
+                <div class="receipt-table-header">
+                    <span>Description</span>
+                    <span>Amount</span>
+                </div>
+                <hr class="receipt-solid-divider">
+
+                <div class="receipt-line-item">
+                    <span>Examination Fee (Fine Arts)</span>
+                    <span id="receiptAmountVal">930</span>
+                </div>
+
+                <hr class="receipt-solid-divider">
+
+                <div class="receipt-total-row">
+                    <span>TOTAL AMOUNT:</span>
+                    <span id="receiptTotalVal">930</span>
+                </div>
+                <div class="receipt-words-row">
+                    In Words: <span id="receiptAmountWords">NINE HUNDRED AND THIRTY RUPEES ONLY</span>
+                </div>
+
+                <hr class="receipt-dashed-divider">
+
+                <div class="barcode-section">
+                    <svg id="barcodeSvg" class="barcode-svg"></svg>
+                    <div id="barcodeText" class="barcode-text">FA-EX-2026-27-839166</div>
+                </div>
+
+                <div class="verified-badge-box">
+                    ✨ DIGITALLY VERIFIED E-RECEIPT &bull; VALID WITHOUT MANUAL SIGNATURE ✨
+                </div>
+            </div>
+
+            <div style="font-size: 14px; font-weight: 600; color: var(--text-main); margin-top: 16px;">
+                Thank You for Your Payment!
+            </div>
+
+            <div class="action-buttons" style="margin-top: 20px;">
+                <button type="button" class="btn btn-primary" onclick="downloadReceiptImage()">
+                    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download Receipt (Image)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Made by Darpan Sukla
+    </footer>
+
+    <script>
+        let feeDataMap = {};
+        let paymentTimer = null;
+        let timeLeft = 600; 
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUCrVHNFGnQ-E_q6oR8EsAyZqQ8wQs-xnkr8htS6Jso36Tm5Z3h4BM32PuLhzEKpBn/exec";
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const daySelect = document.getElementById('dobDay');
+            for (let i = 1; i <= 31; i++) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                daySelect.appendChild(opt);
+            }
+
+            const yearSelect = document.getElementById('dobYear');
+            const currentYear = new Date().getFullYear();
+            for (let i = currentYear; i >= currentYear - 80; i--) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = i;
+                yearSelect.appendChild(opt);
+            }
+
+            await loadFeeCSV();
+        });
+
+        async function loadFeeCSV() {
+            const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR9MYoRpbaJg7oK3vqkTjfsm616eD9xvUeeE3DxTSzWCF5gCdBOdqfnQQbbwbnycXopvrScE5kg-3R6/pub?gid=133228058&single=true&output=csv";
+            try {
+                const response = await fetch(csvUrl);
+                const data = await response.text();
+                parseCSV(data);
+            } catch (e) {
+                console.error("Failed to load fee structure CSV, using fallback fee table.", e);
+            }
+        }
+
+        function parseCSV(text) {
+            const lines = text.split('\n');
+            if (lines.length === 0) return;
+
+            const headers = lines[0].split(',').map(item => item.trim().replace(/^["']|["']$/g, ''));
+
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                const row = lines[i].split(',').map(item => item.trim().replace(/^["']|["']$/g, ''));
+                if (row.length >= 2) {
+                    const cls = row[0];
+                    for (let j = 1; j < row.length && j < headers.length; j++) {
+                        const schoolName = headers[j];
+                        const fee = row[j];
+
+                        if (fee && fee !== '') {
+                            if (!feeDataMap[schoolName]) feeDataMap[schoolName] = {};
+                            feeDataMap[schoolName][cls] = fee;
+                        }
+                    }
+                }
+            }
+        }
+
+        function convertToUppercase(input) {
+            input.value = input.value.toUpperCase();
+        }
+
+        function calculateAge() {
+            const day = document.getElementById('dobDay').value;
+            const monthStr = document.getElementById('dobMonth').value;
+            const year = document.getElementById('dobYear').value;
+            const ageDisplay = document.getElementById('ageDisplay');
+
+            if (!day || !monthStr || !year) {
+                ageDisplay.textContent = "";
+                return;
+            }
+
+            const months = {
+                "January": 0, "February": 1, "March": 2, "April": 3, "May": 4, "June": 5,
+                "July": 6, "August": 7, "September": 8, "October": 9, "November": 10, "December": 11
+            };
+
+            const birthDate = new Date(year, months[monthStr], day);
+            const today = new Date();
+
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            if (age >= 0) {
+                ageDisplay.textContent = `Calculated Age: ${age} Years`;
+            } else {
+                ageDisplay.textContent = "Invalid Date of Birth";
+            }
+        }
+
+        function setParentStatus(parentType, status) {
+            const slider = document.getElementById(parentType + 'Slider');
+            const group = document.getElementById(parentType + 'ToggleGroup');
+            const options = group.getElementsByClassName('apple-toggle-option');
+            const prefix = document.getElementById(parentType + 'Prefix');
+            const statusInput = document.getElementById(parentType + 'Status');
+
+            statusInput.value = status === 'late' ? 'Late' : 'Alive';
+
+            if (status === 'late') {
+                slider.style.transform = 'translateX(100%)';
+                options[0].classList.remove('active');
+                options[1].classList.add('active');
+                prefix.style.display = 'block';
+            } else {
+                slider.style.transform = 'translateX(0%)';
+                options[1].classList.remove('active');
+                options[0].classList.add('active');
+                prefix.style.display = 'none';
+            }
+        }
+
+        function setSex(selectedSex) {
+            const slider = document.getElementById('sexSlider');
+            const group = document.getElementById('sexToggleGroup');
+            const options = group.getElementsByClassName('apple-toggle-option');
+            const sexInput = document.getElementById('sex');
+
+            sexInput.value = selectedSex;
+
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].textContent === selectedSex) {
+                    options[i].classList.add('active');
+                    slider.style.transform = `translateX(${i * 100}%)`;
+                } else {
+                    options[i].classList.remove('active');
+                }
+            }
+        }
+
+        const mappingTable = {
+            "Below Class I": "Observatory",
+            "Class I": "Prarambhik-1 (P-I)",
+            "Class II": "Prarambhik-2 (P-II)",
+            "Class III": "Prarambhik-3 (P-III)",
+            "Class IV": "PrarambhikPart-1 (PP-I)",
+            "Class V": "Foundation Batch",
+            "Class VI": "Chitra Bhushan Part-1 (1st Year)",
+            "Class VII": "Chitra Bhushan Part-1 (1st Year)",
+            "Class VIII": "Chitra Bhushan Part-1 (1st Year)",
+            "Class IX": "Chitra Bhushan Part-1 (1st Year)",
+            "Class X (Secondary / Matriculation)": "Chitra Bhushan Part-1 (1st Year)",
+            "Class XI": "Chitra Bhushan Part-1 (1st Year)",
+            "Class XII (Higher Secondary / Senior Secondary)": "Chitra Bhushan Part-1 (1st Year)"
+        };
+
+        function updateFineArtsClass() {
+            const qual = document.getElementById('qualification').value;
+            const mappedClass = mappingTable[qual] || "";
+            const displayDiv = document.getElementById('fineArtsClassDisplay');
+            const hiddenInput = document.getElementById('fineArtsClass');
+            
+            if (mappedClass) {
+                displayDiv.textContent = `Assigned Fine Arts Class: ${mappedClass}`;
+                displayDiv.style.backgroundColor = "rgba(52, 168, 83, 0.08)";
+                displayDiv.style.borderLeftColor = "#34a853";
+                hiddenInput.value = mappedClass;
+            }
+            calculateFee();
+        }
+
+        function calculateFee() {
+            const school = document.getElementById('institution').value;
+            const fineArtsClass = document.getElementById('fineArtsClass').value;
+            
+            let amount = "500";
+            if (feeDataMap[school] && feeDataMap[school][fineArtsClass]) {
+                amount = feeDataMap[school][fineArtsClass];
+            }
+            return amount;
+        }
+
+        function updateFileName(inputId, textId) {
+            const input = document.getElementById(inputId);
+            const textElement = document.getElementById(textId);
+            if (input.files && input.files[0]) {
+                textElement.textContent = input.files[0].name;
+                textElement.style.fontWeight = "500";
+                textElement.style.color = "var(--text-main)";
+            }
+        }
+
+        function switchScreen(screenNum) {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('screen3').classList.add('hidden');
+            
+            document.getElementById('screen' + screenNum).classList.remove('hidden');
+
+            const title = document.getElementById('screenTitle');
+            if (screenNum === 1) title.textContent = "New Students Registration";
+            if (screenNum === 2) title.textContent = "Fee Payment & Verification";
+            if (screenNum === 3) title.textContent = "Payment Receipt";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            clearInterval(paymentTimer);
+            timeLeft = 600;
+            updateTimerDisplay();
+            paymentTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(paymentTimer);
+                    alert("Payment session timed out. Please restart the registration process.");
+                    switchScreen(1);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timerCountdown').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function goToScreen2(event) {
+            event.preventDefault();
+
+            const school = document.getElementById('institution').value;
+            const studentName = document.getElementById('studentName').value;
+            const fineArtsClass = document.getElementById('fineArtsClass').value;
+            const amount = calculateFee();
+
+            document.getElementById('displayFeeAmount').textContent = `₹${amount}`;
+            document.getElementById('payStudentNameDisplay').textContent = `Student: ${studentName}`;
+            document.getElementById('payFineArtsClassDisplay').textContent = `Class: ${fineArtsClass}`;
+
+            const remarks = `${studentName} - ${fineArtsClass}`;
+            const upiId = "sdarpan128@oksbi";
+            const payeeName = "Fine Arts School";
+
+            const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('dynamicQR').src = qrApiUrl;
+
+            document.getElementById('gpayLink').href = `tez://upi/pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+            document.getElementById('phonepeLink').href = `phonepe://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+            document.getElementById('paytmLink').href = `paytmmp://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+
+            switchScreen(2);
+            startTimer();
+        }
+
+        async function fileToBase64(file) {
+            if (!file) return null;
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        function generateBarcodeSVG(text) {
+            const svg = document.getElementById('barcodeSvg');
+            svg.innerHTML = '';
+            svg.setAttribute('viewBox', '0 0 220 50');
+            
+            let hash = 0;
+            for (let i = 0; i < text.length; i++) {
+                hash = ((hash << 5) - hash) + text.charCodeAt(i);
+                hash |= 0;
+            }
+            
+            let currentX = 10;
+            let rect1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect1.setAttribute('x', currentX); rect1.setAttribute('y', '5'); rect1.setAttribute('width', '2'); rect1.setAttribute('height', '35'); rect1.setAttribute('fill', '#111');
+            svg.appendChild(rect1);
+            currentX += 4;
+
+            for (let i = 0; i < 45; i++) {
+                const barWidth = (Math.abs(Math.sin(hash + i) * 10) % 3) + 1;
+                const spaceWidth = (Math.abs(Math.cos(hash * i) * 10) % 2) + 1;
+                
+                let rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', currentX);
+                rect.setAttribute('y', '5');
+                rect.setAttribute('width', barWidth);
+                rect.setAttribute('height', '35');
+                rect.setAttribute('fill', '#111');
+                svg.appendChild(rect);
+                
+                currentX += barWidth + spaceWidth;
+                if (currentX > 210) break;
+            }
+
+            let rect2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect2.setAttribute('x', '208'); rect2.setAttribute('y', '5'); rect2.setAttribute('width', '2'); rect2.setAttribute('height', '35'); rect2.setAttribute('fill', '#111');
+            svg.appendChild(rect2);
+        }
+
+        function convertNumberToWords(num) {
+            const a = ['', 'ONE ', 'TWO ', 'THREE ', 'FOUR ', 'FIVE ', 'SIX ', 'SEVEN ', 'EIGHT ', 'NINE ', 'TEN ', 'ELEVEN ', 'TWELVE ', 'THIRTEEN ', 'FOURTEEN ', 'FIFTEEN ', 'SIXTEEN ', 'SEVENTEEN ', 'EIGHTEEN ', 'NINETEEN '];
+            const b = ['', '', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY', 'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY'];
+
+            let n = parseInt(num);
+            if (n === 0) return 'ZERO RUPEES ONLY';
+            let str = '';
+            if (Math.floor(n / 1000) > 0) {
+                str += a[Math.floor(n / 1000)] + 'THOUSAND ';
+                n %= 1000;
+            }
+            if (Math.floor(n / 100) > 0) {
+                str += a[Math.floor(n / 100)] + 'HUNDRED ';
+                n %= 100;
+            }
+            if (n > 0) {
+                if (n < 20) str += a[n];
+                else {
+                    str += b[Math.floor(n / 10)] + ' ';
+                    if (n % 10 > 0) str += a[n % 10];
+                }
+            }
+            return str.trim() + ' RUPEES ONLY';
+        }
+
+        async function submitRegistration(event) {
+            event.preventDefault();
+            const proofFile = document.getElementById('proofInput').files[0];
+            if (!proofFile) {
+                alert("Please upload payment proof before proceeding.");
+                return;
+            }
+
+            clearInterval(paymentTimer);
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+            document.getElementById('loadingStatusText').textContent = "Please wait Uploading Files..";
+
+            try {
+                const photoFile = document.getElementById('photoInput').files[0];
+                const certFile = document.getElementById('certInput').files[0];
+                const prevFile = document.getElementById('prevInput').files[0];
+
+                const photoBase64 = await fileToBase64(photoFile);
+                const certBase64 = await fileToBase64(certFile);
+                const prevBase64 = await fileToBase64(prevFile);
+                const proofBase64 = await fileToBase64(proofFile);
+
+                const payload = {
+                    institution: document.getElementById('institution').value,
+                    studentName: document.getElementById('studentName').value,
+                    fatherStatus: document.getElementById('fatherStatus').value,
+                    fatherName: document.getElementById('fatherName').value,
+                    motherStatus: document.getElementById('motherStatus').value,
+                    motherName: document.getElementById('motherName').value,
+                    address: document.getElementById('address').value,
+                    pincode: document.getElementById('pincode').value,
+                    mobile: document.getElementById('mobile').value,
+                    dobDay: document.getElementById('dobDay').value,
+                    dobMonth: document.getElementById('dobMonth').value,
+                    dobYear: document.getElementById('dobYear').value,
+                    sex: document.getElementById('sex').value,
+                    nationality: document.getElementById('nationality').value,
+                    motherTongue: document.getElementById('motherTongue').value,
+                    qualification: document.getElementById('qualification').value,
+                    subject: document.getElementById('subject').value,
+                    fineArtsClass: document.getElementById('fineArtsClass').value,
+                    photo: photoBase64,
+                    birthCert: certBase64,
+                    prevMark: prevBase64,
+                    paymentProof: proofBase64
+                };
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                loadingOverlay.style.display = 'none';
+
+                const studentName = payload.studentName;
+                const rawFather = payload.fatherName;
+                const fatherPrefix = payload.fatherStatus === 'Late' ? 'Late ' : '';
+                const mobile = payload.mobile;
+                const maskedMobile = mobile.length >= 4 ? mobile.slice(0, -4) + 'XXXX' : mobile;
+                const fineArtsClass = payload.fineArtsClass;
+                const school = payload.institution;
+                const amount = calculateFee();
+                
+                const uniqueNum = Math.floor(100000 + Math.random() * 900000);
+                const recId = `FA-EX-2026-27-${uniqueNum}`;
+
+                document.getElementById('receiptSchool').textContent = school;
+                document.getElementById('receiptId').textContent = recId;
+                document.getElementById('barcodeText').textContent = recId;
+                generateBarcodeSVG(recId);
+
+                document.getElementById('receiptDateTime').textContent = new Date().toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+                document.getElementById('receiptStudentName').textContent = studentName;
+                document.getElementById('receiptFatherName').textContent = fatherPrefix + rawFather;
+                document.getElementById('receiptMobile').textContent = maskedMobile;
+                document.getElementById('receiptFineArtsClass').textContent = fineArtsClass;
+                document.getElementById('receiptAmountVal').textContent = amount;
+                document.getElementById('receiptTotalVal').textContent = amount;
+                document.getElementById('receiptAmountWords').textContent = convertNumberToWords(amount);
+
+                switchScreen(3);
+                downloadReceiptImage();
+
+            } catch (err) {
+                loadingOverlay.style.display = 'none';
+                console.error(err);
+                alert("An error occurred during submission. Please try again.");
+            }
+        }
+
+        function downloadReceiptImage() {
+            const receiptElement = document.getElementById('receiptCard');
+            html2canvas(receiptElement, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Fee_Receipt_${document.getElementById('studentName').value.replace(/\s+/g, '_')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('registrationForm1').reset();
+            setParentStatus('father', 'alive');
+            setParentStatus('mother', 'alive');
+            setSex('Male');
+            document.getElementById('ageDisplay').textContent = "";
+            document.getElementById('fineArtsClassDisplay').textContent = "Select educational qualification above to map appropriate Fine Arts class.";
+            document.getElementById('fineArtsClassDisplay').style.backgroundColor = "rgba(0, 113, 227, 0.05)";
+            document.getElementById('fineArtsClassDisplay').style.borderLeftColor = "var(--accent-blue)";
+            document.getElementById('photoName').textContent = "No file chosen";
+            document.getElementById('certName').textContent = "No file chosen";
+            document.getElementById('prevName').textContent = "Click or tap to upload";
+        }
+    </script>
+</body>
+</html>
