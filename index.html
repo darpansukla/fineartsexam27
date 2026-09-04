@@ -296,18 +296,6 @@
             display: none;
         }
 
-        .auto-fill-notice {
-            background-color: rgba(0, 113, 227, 0.05);
-            border-left: 3.5px solid var(--accent-blue);
-            padding: 12px 14px;
-            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--text-main);
-            margin-top: 6px;
-            transition: var(--transition-liquid);
-        }
-
         .payment-box {
             background: rgba(255, 255, 255, 0.7);
             border: 1px solid var(--border-color);
@@ -535,7 +523,6 @@
             letter-spacing: 0.02em;
             margin-top: 14px;
         }
-        /* ------------------------------------------------ */
 
         .success-animation-container {
             display: flex;
@@ -918,12 +905,25 @@
                 <div style="height: 20px;"></div>
 
                 <div class="form-group">
-                    <label>
+                    <label for="fineArtsClass">
                         <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        Appearing Fine Arts Class (Auto-mapped)
+                        Appearing Fine Arts Class * (Auto-mapped, Editable Dropdown)
                     </label>
-                    <div class="auto-fill-notice" id="fineArtsClassDisplay">Select educational qualification above to map appropriate Fine Arts class.</div>
-                    <input type="hidden" id="fineArtsClass" value="">
+                    <select id="fineArtsClass" required onchange="calculateFee()">
+                        <option value="" disabled selected>-- Select Fine Arts Class --</option>
+                        <option value="Observatory">Observatory</option>
+                        <option value="Prarambhik-1 (P-I)">Prarambhik-1 (P-I)</option>
+                        <option value="Prarambhik-2 (P-II)">Prarambhik-2 (P-II)</option>
+                        <option value="Prarambhik-3 (P-III)">Prarambhik-3 (P-III)</option>
+                        <option value="PrarambhikPart-1 (PP-I)">PrarambhikPart-1 (PP-I)</option>
+                        <option value="PrarambhikPart-2 (PP-II)">PrarambhikPart-2 (PP-II)</option>
+                        <option value="Foundation Batch">Foundation Batch</option>
+                        <option value="Chitra BhushanPart-1 (1st Year)">Chitra BhushanPart-1 (1st Year)</option>
+                        <option value="Chitra BhushanPart-2 (2nd Year)">Chitra BhushanPart-2 (2nd Year)</option>
+                        <option value="Chitra Bhushan Final (3rd Year)">Chitra Bhushan Final (3rd Year)</option>
+                        <option value="Chitra Visharad Part-1 (4th Year)">Chitra Visharad Part-1 (4th Year)</option>
+                        <option value="Chitra Visharad Final (5th Year)">Chitra Visharad Final (5th Year)</option>
+                    </select>
                 </div>
 
                 <div class="form-row">
@@ -1077,7 +1077,7 @@
                 </div>
                 <div class="receipt-line-item">
                     <span>Class Enrolled:</span>
-                    <span id="receiptFineArtsClass" style="text-align: right;">Chitra Bhushan Part-1 (1st Year)</span>
+                    <span id="receiptFineArtsClass" style="text-align: right;">Chitra BhushanPart-1 (1st Year)</span>
                 </div>
                 <div class="receipt-line-item">
                     <span>Payment Mode:</span>
@@ -1284,27 +1284,23 @@
             "Class II": "Prarambhik-2 (P-II)",
             "Class III": "Prarambhik-3 (P-III)",
             "Class IV": "PrarambhikPart-1 (PP-I)",
-            "Class V": "Foundation Batch",
-            "Class VI": "Chitra Bhushan Part-1 (1st Year)",
-            "Class VII": "Chitra Bhushan Part-1 (1st Year)",
-            "Class VIII": "Chitra Bhushan Part-1 (1st Year)",
-            "Class IX": "Chitra Bhushan Part-1 (1st Year)",
-            "Class X (Secondary / Matriculation)": "Chitra Bhushan Part-1 (1st Year)",
-            "Class XI": "Chitra Bhushan Part-1 (1st Year)",
-            "Class XII (Higher Secondary / Senior Secondary)": "Chitra Bhushan Part-1 (1st Year)"
+            "Class V": "PrarambhikPart-2 (PP-II)",
+            "Class VI": "Foundation Batch",
+            "Class VII": "Chitra BhushanPart-1 (1st Year)",
+            "Class VIII": "Chitra BhushanPart-2 (2nd Year)",
+            "Class IX": "Chitra Bhushan Final (3rd Year)",
+            "Class X (Secondary / Matriculation)": "Chitra Visharad Part-1 (4th Year)",
+            "Class XI": "Chitra Visharad Final (5th Year)",
+            "Class XII (Higher Secondary / Senior Secondary)": "Chitra Visharad Final (5th Year)"
         };
 
         function updateFineArtsClass() {
             const qual = document.getElementById('qualification').value;
             const mappedClass = mappingTable[qual] || "";
-            const displayDiv = document.getElementById('fineArtsClassDisplay');
-            const hiddenInput = document.getElementById('fineArtsClass');
+            const selectField = document.getElementById('fineArtsClass');
             
             if (mappedClass) {
-                displayDiv.textContent = `Assigned Fine Arts Class: ${mappedClass}`;
-                displayDiv.style.backgroundColor = "rgba(52, 168, 83, 0.08)";
-                displayDiv.style.borderLeftColor = "#34a853";
-                hiddenInput.value = mappedClass;
+                selectField.value = mappedClass;
             }
             calculateFee();
         }
@@ -1575,9 +1571,6 @@
             setParentStatus('mother', 'alive');
             setSex('Male');
             document.getElementById('ageDisplay').textContent = "";
-            document.getElementById('fineArtsClassDisplay').textContent = "Select educational qualification above to map appropriate Fine Arts class.";
-            document.getElementById('fineArtsClassDisplay').style.backgroundColor = "rgba(0, 113, 227, 0.05)";
-            document.getElementById('fineArtsClassDisplay').style.borderLeftColor = "var(--accent-blue)";
             document.getElementById('photoName').textContent = "No file chosen";
             document.getElementById('certName').textContent = "No file chosen";
             document.getElementById('prevName').textContent = "Click or tap to upload";
