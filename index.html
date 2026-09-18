@@ -979,7 +979,7 @@
 
         <!-- SCREEN 2: PAYMENT GATEWAY -->
         <div id="screen2" class="form-body form-section hidden">
-            <div class="payment-box">
+            <div class="payment-box" id="paymentBoxWrapper">
                 <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 2px;">Payable Fee Amount</p>
                 <div class="fee-display" id="displayFeeAmount">₹0.00</div>
                 
@@ -993,21 +993,27 @@
                     <div style="font-size: 12px; color: var(--text-secondary);" id="payFineArtsClassDisplay">-</div>
                 </div>
 
-                <div class="qr-container">
-                    <img id="dynamicQR" src="" alt="UPI QR Code">
+                <div id="qrSectionContainer">
+                    <div class="qr-container">
+                        <img id="dynamicQR" src="" alt="UPI QR Code">
+                    </div>
+                    <div>
+                        <span class="upi-caption">UPI ID: sdarpan128@oksbi</span>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Scan with any UPI app or click below to pay</p>
+                    
+                    <div class="upi-apps-grid">
+                        <a id="upiAppLink" href="#" class="upi-btn" target="_blank">Pay via UPI App</a>
+                    </div>
                 </div>
-                <div>
-                    <span class="upi-caption">UPI ID: sdarpan128@oksbi</span>
-                </div>
-                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Scan with any UPI app or click below to pay</p>
-                
-                <div class="upi-apps-grid">
-                    <a id="upiAppLink" href="#" class="upi-btn" target="_blank">Pay via UPI App</a>
+
+                <div id="zeroFeeMessage" style="display: none; font-size: 14px; font-weight: 700; color: #047857; padding: 10px 0;">
+                    🎉 No Fee Applicable for this Class! Fee Amount is ₹0. No payment required.
                 </div>
             </div>
 
             <form id="paymentProofForm" onsubmit="submitRegistration(event)">
-                <div class="form-group">
+                <div class="form-group" id="proofGroupContainer">
                     <label>
                         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
                         Upload Payment Proof (Screenshot) *
@@ -1015,7 +1021,7 @@
                     <div class="file-drop-zone" onclick="document.getElementById('proofInput').click()">
                         <span>Tap to upload payment screenshot</span>
                         <p id="proofName">Mandatory to proceed</p>
-                        <input type="file" id="proofInput" accept="image/*,.pdf" required onchange="updateFileName('proofInput', 'proofName')">
+                        <input type="file" id="proofInput" accept="image/*,.pdf" onchange="updateFileName('proofInput', 'proofName')">
                     </div>
                 </div>
 
@@ -1024,7 +1030,7 @@
                         <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                         Back
                     </button>
-                    <button type="submit" class="btn btn-primary">
+                    <button type="submit" class="btn btn-primary" id="submitButtonText">
                         Verify & Submit
                         <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
                     </button>
@@ -1041,8 +1047,8 @@
                         <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
-                <h3 style="font-size: 19px; font-weight: 700; color: #047857; margin-bottom: 4px;">Payment Successful!</h3>
-                <p style="font-size: 12.5px; color: var(--text-secondary);">Your application has been successfully recorded.</p>
+                <h3 style="font-size: 19px; font-weight: 700; color: #047857; margin-bottom: 4px;">Application Submitted Successfully!</h3>
+                <p style="font-size: 12.5px; color: var(--text-secondary);">Your registration has been successfully recorded.</p>
             </div>
 
             <!-- THERMAL RECEIPT CARD -->
@@ -1079,11 +1085,11 @@
                 </div>
                 <div class="receipt-line-item">
                     <span>Payment Mode:</span>
-                    <span style="color: #047857;">Online Payment Mode</span>
+                    <span id="receiptPaymentMode" style="color: #047857;">Online Payment Mode</span>
                 </div>
                 <div class="receipt-line-item">
                     <span>Payment Status:</span>
-                    <span style="color: #059669; font-weight: 700;">VERIFIED / PAID</span>
+                    <span id="receiptPaymentStatus" style="color: #059669; font-weight: 700;">VERIFIED / PAID</span>
                 </div>
 
                 <hr class="receipt-dashed-divider">
@@ -1122,7 +1128,7 @@
             </div>
 
             <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-top: 16px;">
-                Thank You for Your Payment!
+                Thank You for Your Registration!
             </div>
 
             <div class="action-buttons" style="margin-top: 18px;">
@@ -1191,7 +1197,7 @@
                         const schoolName = headers[j];
                         const fee = row[j];
 
-                        if (fee && fee !== '') {
+                        if (fee !== undefined && fee !== null) {
                             if (!feeDataMap[schoolName]) feeDataMap[schoolName] = {};
                             feeDataMap[schoolName][cls] = fee;
                         }
@@ -1308,10 +1314,10 @@
             const fineArtsClass = document.getElementById('fineArtsClass').value;
             
             let amount = "500";
-            if (feeDataMap[school] && feeDataMap[school][fineArtsClass]) {
+            if (feeDataMap[school] && feeDataMap[school][fineArtsClass] !== undefined && feeDataMap[school][fineArtsClass] !== "") {
                 amount = feeDataMap[school][fineArtsClass];
             }
-            return amount;
+            return amount.toString().trim();
         }
 
         function updateFileName(inputId, textId) {
@@ -1365,24 +1371,46 @@
             const school = document.getElementById('institution').value;
             const studentName = document.getElementById('studentName').value;
             const fineArtsClass = document.getElementById('fineArtsClass').value;
-            const amount = calculateFee();
+            const amountStr = calculateFee();
+            const numericAmount = parseFloat(amountStr) || 0;
 
-            document.getElementById('displayFeeAmount').textContent = `₹${amount}`;
+            document.getElementById('displayFeeAmount').textContent = `₹${numericAmount.toFixed(2)}`;
             document.getElementById('payStudentNameDisplay').textContent = `Student: ${studentName}`;
             document.getElementById('payFineArtsClassDisplay').textContent = `Class: ${fineArtsClass}`;
 
-            const remarks = `${studentName} - ${fineArtsClass}`;
-            const upiId = "sdarpan128@oksbi";
-            const payeeName = "Fine Arts School";
+            const qrSection = document.getElementById('qrSectionContainer');
+            const zeroFeeMsg = document.getElementById('zeroFeeMessage');
+            const timerBadge = document.getElementById('timerBadge');
+            const proofGroup = document.getElementById('proofGroupContainer');
+            const proofInput = document.getElementById('proofInput');
 
-            const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
-            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiString)}`;
-            document.getElementById('dynamicQR').src = qrApiUrl;
+            if (numericAmount === 0 || amountStr === "0" || amountStr === "0.00") {
+                qrSection.style.display = 'none';
+                zeroFeeMsg.style.display = 'block';
+                timerBadge.style.display = 'none';
+                proofGroup.style.display = 'none';
+                proofInput.removeAttribute('required');
+                clearInterval(paymentTimer);
+            } else {
+                qrSection.style.display = 'block';
+                zeroFeeMsg.style.display = 'none';
+                timerBadge.style.display = 'inline-flex';
+                proofGroup.style.display = 'block';
+                proofInput.setAttribute('required', 'required');
 
-            document.getElementById('upiAppLink').href = upiString;
+                const remarks = `${studentName} - ${fineArtsClass}`;
+                const upiId = "sdarpan128@oksbi";
+                const payeeName = "Fine Arts School";
+
+                const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${numericAmount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+                const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiString)}`;
+                document.getElementById('dynamicQR').src = qrApiUrl;
+                document.getElementById('upiAppLink').href = upiString;
+
+                startTimer();
+            }
 
             switchScreen(2);
-            startTimer();
         }
 
         async function fileToBase64(file) {
@@ -1460,8 +1488,11 @@
 
         async function submitRegistration(event) {
             event.preventDefault();
+            const amountStr = calculateFee();
+            const numericAmount = parseFloat(amountStr) || 0;
             const proofFile = document.getElementById('proofInput').files[0];
-            if (!proofFile) {
+
+            if (numericAmount > 0 && !proofFile) {
                 alert("Please upload payment proof before proceeding.");
                 return;
             }
@@ -1479,7 +1510,7 @@
                 const photoBase64 = await fileToBase64(photoFile);
                 const certBase64 = await fileToBase64(certFile);
                 const prevBase64 = await fileToBase64(prevFile);
-                const proofBase64 = await fileToBase64(proofFile);
+                const proofBase64 = proofFile ? await fileToBase64(proofFile) : null;
 
                 const payload = {
                     institution: document.getElementById('institution').value,
@@ -1522,7 +1553,7 @@
                 const maskedMobile = mobile.length >= 4 ? mobile.slice(0, -4) + 'XXXX' : mobile;
                 const fineArtsClass = payload.fineArtsClass;
                 const school = payload.institution;
-                const amount = calculateFee();
+                const amount = numericAmount;
                 
                 const uniqueNum = Math.floor(100000 + Math.random() * 900000);
                 const recId = `FA-EX-2026-27-${uniqueNum}`;
@@ -1540,6 +1571,14 @@
                 document.getElementById('receiptAmountVal').textContent = amount;
                 document.getElementById('receiptTotalVal').textContent = amount;
                 document.getElementById('receiptAmountWords').textContent = convertNumberToWords(amount);
+
+                if (amount === 0) {
+                    document.getElementById('receiptPaymentMode').textContent = "Zero Fee / Exempted";
+                    document.getElementById('receiptPaymentStatus').textContent = "EXEMPTED / SUBMITTED";
+                } else {
+                    document.getElementById('receiptPaymentMode').textContent = "Online Payment Mode";
+                    document.getElementById('receiptPaymentStatus').textContent = "VERIFIED / PAID";
+                }
 
                 switchScreen(3);
                 downloadReceiptImage();
