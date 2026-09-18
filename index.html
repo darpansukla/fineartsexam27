@@ -9,20 +9,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         :root {
-            --bg-gradient-1: #fbfbfd;
-            --bg-gradient-2: #f5f5f7;
-            --card-bg: rgba(255, 255, 255, 0.92);
-            --text-main: #1d1d1f;
-            --text-secondary: #86868b;
-            --accent-blue: #0071e3;
-            --accent-blue-hover: #0077ed;
-            --border-color: rgba(0, 0, 0, 0.08);
-            --border-focus: #0071e3;
-            --radius-sm: 14px;
-            --radius-md: 20px;
-            --radius-lg: 28px;
-            --shadow-liquid: 0 20px 40px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-            --transition-liquid: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --bg-gradient-1: #eef7f2;
+            --bg-gradient-2: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #112217;
+            --text-secondary: #526e5d;
+            --accent-green: #10b981;
+            --accent-green-hover: #059669;
+            --accent-green-light: #d1fae5;
+            --border-color: rgba(16, 185, 129, 0.2);
+            --border-focus: #10b981;
+            --radius-sm: 16px;
+            --radius-md: 24px;
+            --radius-lg: 32px;
+            --shadow-depth: 0 20px 40px rgba(16, 185, 129, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --transition-smooth: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
@@ -41,27 +42,28 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 20px 12px;
+            padding: 12px 10px;
         }
 
+        /* STRICT MOBILE CONFINEMENT WITH ROUNDED DEPTH */
         .main-container {
-            max-width: 760px;
+            max-width: 480px;
             width: 100%;
             margin: 0 auto;
             background: var(--card-bg);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
             border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-liquid);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: var(--shadow-depth);
+            border: 1px solid rgba(255, 255, 255, 1);
             overflow: hidden;
-            transition: var(--transition-liquid);
+            transition: var(--transition-smooth);
         }
 
         .header-section {
-            padding: 28px 24px 20px 24px;
+            padding: 24px 20px 18px 20px;
             border-bottom: 1px solid var(--border-color);
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             position: sticky;
@@ -70,15 +72,15 @@
         }
 
         .header-section h1 {
-            font-size: 22px;
-            font-weight: 600;
+            font-size: 20px;
+            font-weight: 700;
             letter-spacing: -0.02em;
             color: var(--text-main);
             text-align: center;
         }
 
         .form-body {
-            padding: 24px 20px;
+            padding: 22px 18px;
         }
 
         .form-section {
@@ -93,28 +95,22 @@
             margin-bottom: 20px;
         }
 
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
         label {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 13px;
-            font-weight: 500;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
             color: var(--text-main);
             margin-bottom: 8px;
             letter-spacing: -0.01em;
         }
 
         label svg {
-            width: 15px;
-            height: 15px;
-            stroke: var(--accent-blue);
-            stroke-width: 2;
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-green);
+            stroke-width: 2.4;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -126,12 +122,13 @@
             text-transform: uppercase;
             width: 100%;
             padding: 14px 16px;
-            font-size: 16px;
-            border: 1px solid var(--border-color);
+            font-size: 15px;
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-sm);
-            background-color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(255, 255, 255, 0.95);
             color: var(--text-main);
-            transition: var(--transition-liquid);
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.02);
+            transition: var(--transition-smooth);
             outline: none;
         }
 
@@ -140,35 +137,36 @@
         textarea:focus {
             background-color: #ffffff;
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12), 0 2px 4px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 12px rgba(16, 185, 129, 0.1);
         }
 
         select {
             appearance: none;
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23526e5d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 16px center;
-            background-size: 12px;
+            background-size: 14px;
             padding-right: 40px;
             cursor: pointer;
         }
 
         textarea {
             resize: vertical;
-            min-height: 84px;
+            min-height: 80px;
         }
 
-        .apple-toggle-group {
+        .green-toggle-group {
             display: flex;
-            background: rgba(120, 120, 128, 0.12);
-            padding: 3px;
+            background: rgba(16, 185, 129, 0.08);
+            padding: 4px;
             border-radius: var(--radius-sm);
             position: relative;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             width: 100%;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
         }
 
-        .apple-toggle-option {
+        .green-toggle-option {
             flex: 1;
             text-align: center;
             padding: 10px 12px;
@@ -181,56 +179,57 @@
             user-select: none;
         }
 
-        .apple-toggle-option.active {
+        .green-toggle-option.active {
             color: var(--text-main);
-            font-weight: 600;
+            font-weight: 700;
         }
 
-        .apple-toggle-slider {
+        .green-toggle-slider {
             position: absolute;
-            top: 3px;
-            left: 3px;
-            width: calc(50% - 3px);
-            height: calc(100% - 6px);
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
             background: #ffffff;
-            border-radius: 11px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2), 0 2px 4px rgba(0, 0, 0, 0.04);
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .apple-toggle-slider-3 {
+        .green-toggle-slider-3 {
             position: absolute;
-            top: 3px;
-            left: 3px;
-            width: calc(33.33% - 2px);
-            height: calc(100% - 6px);
+            top: 4px;
+            left: 4px;
+            width: calc(33.33% - 3px);
+            height: calc(100% - 8px);
             background: #ffffff;
-            border-radius: 11px;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2), 0 2px 4px rgba(0, 0, 0, 0.04);
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .parent-input-wrapper {
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-sm);
             overflow: hidden;
-            transition: var(--transition-liquid);
+            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.02);
+            transition: var(--transition-smooth);
         }
 
         .parent-input-wrapper:focus-within {
             background-color: #ffffff;
             border-color: var(--border-focus);
-            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15), 0 4px 12px rgba(16, 185, 129, 0.1);
         }
 
         .prefix-badge {
             padding: 0 0 0 14px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #ff3b30;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ef4444;
             white-space: nowrap;
             display: none;
             animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -240,7 +239,7 @@
             border: none !important;
             box-shadow: none !important;
             background: transparent !important;
-            padding-left: 10px !important;
+            padding-left: 8px !important;
         }
 
         @keyframes fadeIn {
@@ -255,26 +254,28 @@
         }
 
         .age-notice {
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--accent-blue);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--accent-green);
             margin-top: 6px;
             display: inline-block;
         }
 
         .file-drop-zone {
-            border: 2px dashed rgba(0, 113, 227, 0.3);
+            border: 2px dashed rgba(16, 185, 129, 0.35);
             border-radius: var(--radius-sm);
-            padding: 18px 12px;
+            padding: 16px 12px;
             text-align: center;
-            background-color: rgba(245, 245, 247, 0.6);
+            background-color: rgba(238, 247, 242, 0.6);
             cursor: pointer;
-            transition: var(--transition-liquid);
+            box-shadow: inset 0 2px 6px rgba(16, 185, 129, 0.03);
+            transition: var(--transition-smooth);
         }
 
         .file-drop-zone:hover {
-            border-color: var(--accent-blue);
-            background-color: rgba(0, 113, 227, 0.03);
+            border-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.05);
+            box-shadow: inset 0 2px 8px rgba(16, 185, 129, 0.08);
         }
 
         .file-drop-zone p {
@@ -288,8 +289,8 @@
 
         .file-drop-zone span {
             font-size: 13px;
-            font-weight: 500;
-            color: var(--accent-blue);
+            font-weight: 700;
+            color: var(--accent-green);
         }
 
         input[type="file"] {
@@ -297,39 +298,42 @@
         }
 
         .payment-box {
-            background: rgba(255, 255, 255, 0.7);
-            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
-            padding: 20px;
+            padding: 20px 16px;
             text-align: center;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.06);
         }
 
         .fee-display {
             font-size: 28px;
-            font-weight: 700;
-            color: var(--accent-blue);
+            font-weight: 800;
+            color: var(--accent-green);
             margin: 6px 0;
+            text-shadow: 0 2px 4px rgba(16, 185, 129, 0.1);
         }
 
         .timer-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 59, 48, 0.08);
-            color: #ff3b30;
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
             padding: 6px 14px;
             border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 700;
             margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.05);
         }
 
         .timer-badge svg {
             width: 14px;
             height: 14px;
-            stroke: #ff3b30;
-            stroke-width: 2.2;
+            stroke: #ef4444;
+            stroke-width: 2.4;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
@@ -340,22 +344,23 @@
             padding: 16px;
             border-radius: var(--radius-sm);
             display: inline-block;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
             margin-bottom: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.15);
         }
 
         .qr-container img {
-            width: 180px;
-            height: 180px;
+            width: 160px;
+            height: 160px;
             display: block;
         }
 
         .upi-caption {
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12.5px;
+            font-weight: 700;
             color: var(--text-main);
             margin-bottom: 16px;
-            background: rgba(0, 113, 227, 0.06);
+            background: rgba(16, 185, 129, 0.1);
             display: inline-block;
             padding: 6px 14px;
             border-radius: 20px;
@@ -363,93 +368,95 @@
 
         .upi-apps-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: 1fr;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .upi-btn {
-            padding: 12px 8px;
+            padding: 14px 10px;
             background: #ffffff;
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-sm);
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 14px;
+            font-weight: 700;
             color: var(--text-main);
             cursor: pointer;
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            transition: var(--transition-liquid);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.05);
+            transition: var(--transition-smooth);
         }
 
         .upi-btn:hover {
-            border-color: var(--accent-blue);
-            background: rgba(0,113,227,0.02);
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.04);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.1);
         }
 
-        /* --- STYLED THERMAL RECEIPT CARD --- */
+        /* THERMAL RECEIPT CARD */
         .thermal-receipt {
             background: #ffffff;
             color: #111111;
             font-family: 'Courier Prime', Courier, monospace;
             width: 100%;
-            max-width: 480px;
-            margin: 0 auto 24px auto;
-            padding: 28px 24px;
-            border: 1px solid #e0e0e0;
-            border-radius: 8px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 420px;
+            margin: 0 auto 20px auto;
+            padding: 24px 18px;
+            border: 1px solid #dcdcdc;
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
             text-align: left;
             position: relative;
         }
 
         .receipt-top-title {
             text-align: center;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             margin-bottom: 6px;
         }
 
         .receipt-top-subtitle {
             text-align: center;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.02em;
             margin-bottom: 4px;
             color: #333333;
         }
 
         .receipt-school-name {
             text-align: center;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
             margin-bottom: 4px;
         }
 
         .receipt-session-line {
             text-align: center;
-            font-size: 11px;
+            font-size: 10px;
             color: #555555;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         .receipt-dashed-divider {
             border: none;
             border-top: 1px dashed #999999;
-            margin: 12px 0;
+            margin: 10px 0;
         }
 
         .receipt-line-item {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 11.5px;
             padding: 4px 0;
-            gap: 12px;
+            gap: 8px;
         }
 
         .receipt-line-item span:first-child {
@@ -466,62 +473,62 @@
         .receipt-table-header {
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
-            padding: 8px 0 4px 0;
+            padding: 6px 0 3px 0;
         }
 
         .receipt-solid-divider {
             border: none;
             border-top: 1.5px solid #111111;
-            margin: 6px 0 10px 0;
+            margin: 5px 0 8px 0;
         }
 
         .receipt-total-row {
             display: flex;
             justify-content: space-between;
-            font-size: 14px;
+            font-size: 13.5px;
             font-weight: 700;
             padding: 6px 0;
             margin-top: 4px;
         }
 
         .receipt-words-row {
-            font-size: 10.5px;
+            font-size: 10px;
             font-style: italic;
             color: #333333;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .barcode-section {
             text-align: center;
-            margin: 16px 0 8px 0;
+            margin: 14px 0 6px 0;
         }
 
         .barcode-svg {
-            width: 220px;
-            height: 50px;
+            width: 200px;
+            height: 44px;
             display: inline-block;
         }
 
         .barcode-text {
             font-size: 10px;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             margin-top: 2px;
             color: #333333;
         }
 
         .verified-badge-box {
-            background: #eef2fd;
-            border: 1px solid #d0d7ee;
-            border-radius: 6px;
-            padding: 10px;
+            background: #eef7f2;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 9px;
             text-align: center;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: 700;
-            color: #3b5998;
+            color: #047857;
             letter-spacing: 0.02em;
-            margin-top: 14px;
+            margin-top: 12px;
         }
 
         .success-animation-container {
@@ -536,11 +543,12 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            background: rgba(52, 168, 83, 0.1);
+            background: rgba(16, 185, 129, 0.12);
             display: flex;
             align-items: center;
             justify-content: center;
             margin-bottom: 12px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
             animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
@@ -549,18 +557,17 @@
             height: 32px;
             border-radius: 50%;
             display: block;
-            stroke-width: 3;
-            stroke: #34a853;
+            stroke-width: 3.2;
+            stroke: var(--accent-green);
             stroke-miterlimit: 10;
-            animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
         }
 
         .checkmark__circle {
             stroke-dasharray: 166;
             stroke-dashoffset: 166;
-            stroke-width: 3;
+            stroke-width: 3.2;
             stroke-miterlimit: 10;
-            stroke: #34a853;
+            stroke: var(--accent-green);
             fill: none;
             animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
         }
@@ -584,19 +591,19 @@
         .action-buttons {
             display: flex;
             gap: 12px;
-            margin-top: 24px;
-            padding-top: 20px;
+            margin-top: 22px;
+            padding-top: 18px;
             border-top: 1px solid var(--border-color);
         }
 
         .btn {
             flex: 1;
-            padding: 14px 20px;
-            font-size: 15px;
-            font-weight: 500;
+            padding: 14px 16px;
+            font-size: 14.5px;
+            font-weight: 700;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            transition: var(--transition-liquid);
+            transition: var(--transition-smooth);
             text-align: center;
             border: none;
             letter-spacing: -0.01em;
@@ -605,27 +612,38 @@
             justify-content: center;
             gap: 8px;
             text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
         }
 
         .btn svg {
             width: 18px;
             height: 18px;
             stroke: currentColor;
-            stroke-width: 2;
+            stroke-width: 2.4;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
 
         .btn-back {
-            background-color: rgba(0, 0, 0, 0.05);
+            background-color: rgba(16, 185, 129, 0.08);
             color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+        }
+
+        .btn-back:hover {
+            background-color: rgba(16, 185, 129, 0.15);
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #0071e3 0%, #0077ed 100%);
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-hover) 100%);
             color: #ffffff;
-            box-shadow: 0 6px 16px rgba(0, 113, 227, 0.35);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.45);
         }
 
         .btn-primary:active {
@@ -634,11 +652,11 @@
 
         footer {
             text-align: center;
-            margin-top: 24px;
+            margin-top: 16px;
             font-size: 12px;
             color: var(--text-secondary);
             letter-spacing: -0.01em;
-            font-weight: 400;
+            font-weight: 500;
         }
 
         .loading-overlay {
@@ -647,7 +665,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             display: none;
@@ -659,24 +677,17 @@
         }
 
         .spinner {
-            width: 40px;
-            height: 40px;
-            border: 3.5px solid rgba(0, 113, 227, 0.15);
-            border-top-color: var(--accent-blue);
+            width: 42px;
+            height: 42px;
+            border: 4px solid rgba(16, 185, 129, 0.2);
+            border-top-color: var(--accent-green);
             border-radius: 50%;
             animation: spin 0.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
-        }
-
-        @media (max-width: 640px) {
-            body { padding: 8px 6px; }
-            .form-body { padding: 20px 14px; }
-            .header-section { padding: 20px 14px; }
-            .form-row { grid-template-columns: 1fr; gap: 20px; }
-            .upi-apps-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -684,7 +695,7 @@
 
     <div class="loading-overlay" id="loadingOverlay">
         <div class="spinner"></div>
-        <p id="loadingStatusText" style="font-size: 14px; font-weight: 500; color: var(--text-main);">Please wait Uploading Files..</p>
+        <p id="loadingStatusText" style="font-size: 14px; font-weight: 700; color: var(--text-main);">Please wait Uploading Files..</p>
     </div>
 
     <div class="main-container">
@@ -716,42 +727,39 @@
                     <input type="text" id="studentName" placeholder="ENTER STUDENT NAME" oninput="convertToUppercase(this)" required>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>
-                            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            Father's / Guardian's Name *
-                        </label>
-                        <div class="apple-toggle-group" id="fatherToggleGroup">
-                            <div class="apple-toggle-slider" id="fatherSlider"></div>
-                            <div class="apple-toggle-option active" onclick="setParentStatus('father', 'alive')">Alive</div>
-                            <div class="apple-toggle-option" onclick="setParentStatus('father', 'late')">Late</div>
-                        </div>
-                        <div class="parent-input-wrapper">
-                            <span class="prefix-badge" id="fatherPrefix">LATE</span>
-                            <input type="text" id="fatherName" placeholder="ENTER FATHER'S NAME" oninput="convertToUppercase(this)" required>
-                        </div>
-                        <input type="hidden" id="fatherStatus" value="Alive">
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Father's / Guardian's Name *
+                    </label>
+                    <div class="green-toggle-group" id="fatherToggleGroup">
+                        <div class="green-toggle-slider" id="fatherSlider"></div>
+                        <div class="green-toggle-option active" onclick="setParentStatus('father', 'alive')">Alive</div>
+                        <div class="green-toggle-option" onclick="setParentStatus('father', 'late')">Late</div>
                     </div>
-
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>
-                            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                            Mother's Name *
-                        </label>
-                        <div class="apple-toggle-group" id="motherToggleGroup">
-                            <div class="apple-toggle-slider" id="motherSlider"></div>
-                            <div class="apple-toggle-option active" onclick="setParentStatus('mother', 'alive')">Alive</div>
-                            <div class="apple-toggle-option" onclick="setParentStatus('mother', 'late')">Late</div>
-                        </div>
-                        <div class="parent-input-wrapper">
-                            <span class="prefix-badge" id="motherPrefix">LATE</span>
-                            <input type="text" id="motherName" placeholder="ENTER MOTHER'S NAME" oninput="convertToUppercase(this)" required>
-                        </div>
-                        <input type="hidden" id="motherStatus" value="Alive">
+                    <div class="parent-input-wrapper">
+                        <span class="prefix-badge" id="fatherPrefix">LATE</span>
+                        <input type="text" id="fatherName" placeholder="ENTER FATHER'S NAME" oninput="convertToUppercase(this)" required>
                     </div>
+                    <input type="hidden" id="fatherStatus" value="Alive">
                 </div>
-                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        Mother's Name *
+                    </label>
+                    <div class="green-toggle-group" id="motherToggleGroup">
+                        <div class="green-toggle-slider" id="motherSlider"></div>
+                        <div class="green-toggle-option active" onclick="setParentStatus('mother', 'alive')">Alive</div>
+                        <div class="green-toggle-option" onclick="setParentStatus('mother', 'late')">Late</div>
+                    </div>
+                    <div class="parent-input-wrapper">
+                        <span class="prefix-badge" id="motherPrefix">LATE</span>
+                        <input type="text" id="motherName" placeholder="ENTER MOTHER'S NAME" oninput="convertToUppercase(this)" required>
+                    </div>
+                    <input type="hidden" id="motherStatus" value="Alive">
+                </div>
 
                 <div class="form-group">
                     <label for="address">
@@ -761,23 +769,21 @@
                     <textarea id="address" placeholder="ENTER COMPLETE RESIDENTIAL ADDRESS" oninput="convertToUppercase(this)" required></textarea>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="pincode">
-                            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
-                            Pincode * (6 Digits)
-                        </label>
-                        <input type="text" id="pincode" placeholder="6 DIGIT PINCODE" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)" required>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="mobile">
-                            <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                            Student Mobile (WhatsApp) *
-                        </label>
-                        <input type="text" id="mobile" placeholder="10 DIGIT NUMBER" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" required>
-                    </div>
+                <div class="form-group">
+                    <label for="pincode">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+                        Pincode * (6 Digits)
+                    </label>
+                    <input type="text" id="pincode" placeholder="6 DIGIT PINCODE" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)" required>
                 </div>
-                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="mobile">
+                        <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        Student Mobile (WhatsApp) *
+                    </label>
+                    <input type="text" id="mobile" placeholder="10 DIGIT NUMBER" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" required>
+                </div>
 
                 <div class="form-group">
                     <label>
@@ -810,31 +816,29 @@
                     <div id="ageDisplay" class="age-notice"></div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-                            Sex *
-                        </label>
-                        <div class="apple-toggle-group" id="sexToggleGroup">
-                            <div class="apple-toggle-slider-3" id="sexSlider"></div>
-                            <div class="apple-toggle-option active" onclick="setSex('Male')">Male</div>
-                            <div class="apple-toggle-option" onclick="setSex('Female')">Female</div>
-                            <div class="apple-toggle-option" onclick="setSex('Other')">Other</div>
-                        </div>
-                        <input type="hidden" id="sex" value="Male" required>
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                        Sex *
+                    </label>
+                    <div class="green-toggle-group" id="sexToggleGroup">
+                        <div class="green-toggle-slider-3" id="sexSlider"></div>
+                        <div class="green-toggle-option active" onclick="setSex('Male')">Male</div>
+                        <div class="green-toggle-option" onclick="setSex('Female')">Female</div>
+                        <div class="green-toggle-option" onclick="setSex('Other')">Other</div>
                     </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="nationality">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                            Nationality *
-                        </label>
-                        <select id="nationality" required>
-                            <option value="Indian" selected>Indian</option>
-                        </select>
-                    </div>
+                    <input type="hidden" id="sex" value="Male" required>
                 </div>
-                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="nationality">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        Nationality *
+                    </label>
+                    <select id="nationality" required>
+                        <option value="Indian" selected>Indian</option>
+                    </select>
+                </div>
 
                 <div class="form-group">
                     <label for="motherTongue">
@@ -869,45 +873,43 @@
                     </select>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="qualification">
-                            <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                            Educational Qualification *
-                        </label>
-                        <select id="qualification" required onchange="updateFineArtsClass()">
-                            <option value="" disabled selected>-- Select Qualification –</option>
-                            <option value="Below Class I">Below Class I</option>
-                            <option value="Class I">Class I</option>
-                            <option value="Class II">Class II</option>
-                            <option value="Class III">Class III</option>
-                            <option value="Class IV">Class IV</option>
-                            <option value="Class V">Class V</option>
-                            <option value="Class VI">Class VI</option>
-                            <option value="Class VII">Class VII</option>
-                            <option value="Class VIII">Class VIII</option>
-                            <option value="Class IX">Class IX</option>
-                            <option value="Class X (Secondary / Matriculation)">Class X (Secondary / Matriculation)</option>
-                            <option value="Class XI">Class XI</option>
-                            <option value="Class XII (Higher Secondary / Senior Secondary)">Class XII (Higher Secondary / Senior Secondary)</option>
-                        </select>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label for="subject">
-                            <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c0-1.5.5-3 2-3s3 1.5 3 3a10 10 0 0 0 5-8.5C22 6.5 17.5 2 12 2z"/></svg>
-                            Subject *
-                        </label>
-                        <select id="subject" required>
-                            <option value="Fine Arts (Painting)" selected>Fine Arts (Painting)</option>
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="qualification">
+                        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        Educational Qualification *
+                    </label>
+                    <select id="qualification" required onchange="updateFineArtsClass()">
+                        <option value="" disabled selected>-- Select Qualification –</option>
+                        <option value="Below Class I">Below Class I</option>
+                        <option value="Class I">Class I</option>
+                        <option value="Class II">Class II</option>
+                        <option value="Class III">Class III</option>
+                        <option value="Class IV">Class IV</option>
+                        <option value="Class V">Class V</option>
+                        <option value="Class VI">Class VI</option>
+                        <option value="Class VII">Class VII</option>
+                        <option value="Class VIII">Class VIII</option>
+                        <option value="Class IX">Class IX</option>
+                        <option value="Class X (Secondary / Matriculation)">Class X (Secondary / Matriculation)</option>
+                        <option value="Class XI">Class XI</option>
+                        <option value="Class XII (Higher Secondary / Senior Secondary)">Class XII (Higher Secondary / Senior Secondary)</option>
+                    </select>
                 </div>
-                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label for="subject">
+                        <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c0-1.5.5-3 2-3s3 1.5 3 3a10 10 0 0 0 5-8.5C22 6.5 17.5 2 12 2z"/></svg>
+                        Subject *
+                    </label>
+                    <select id="subject" required>
+                        <option value="Fine Arts (Painting)" selected>Fine Arts (Painting)</option>
+                    </select>
+                </div>
 
                 <div class="form-group">
                     <label for="fineArtsClass">
                         <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                        Appearing Fine Arts Class * (Auto-mapped, Editable Dropdown)
+                        Appearing Fine Arts Class *
                     </label>
                     <select id="fineArtsClass" required onchange="calculateFee()">
                         <option value="" disabled selected>-- Select Fine Arts Class --</option>
@@ -926,31 +928,29 @@
                     </select>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>
-                            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                            Passport Photograph *
-                        </label>
-                        <div class="file-drop-zone" onclick="document.getElementById('photoInput').click()">
-                            <span>Click or tap to upload</span>
-                            <p id="photoName">No file chosen</p>
-                            <input type="file" id="photoInput" accept="image/*" required onchange="updateFileName('photoInput', 'photoName')">
-                        </div>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>
-                            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                            Birth Certificate *
-                        </label>
-                        <div class="file-drop-zone" onclick="document.getElementById('certInput').click()">
-                            <span>Click or tap to upload</span>
-                            <p id="certName">No file chosen</p>
-                            <input type="file" id="certInput" accept=".pdf,image/*" required onchange="updateFileName('certInput', 'certName')">
-                        </div>
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        Passport Photograph *
+                    </label>
+                    <div class="file-drop-zone" onclick="document.getElementById('photoInput').click()">
+                        <span>Tap to upload photo</span>
+                        <p id="photoName">No file chosen</p>
+                        <input type="file" id="photoInput" accept="image/*" required onchange="updateFileName('photoInput', 'photoName')">
                     </div>
                 </div>
-                <div style="height: 20px;"></div>
+
+                <div class="form-group">
+                    <label>
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        Birth Certificate *
+                    </label>
+                    <div class="file-drop-zone" onclick="document.getElementById('certInput').click()">
+                        <span>Tap to upload certificate</span>
+                        <p id="certName">No file chosen</p>
+                        <input type="file" id="certInput" accept=".pdf,image/*" required onchange="updateFileName('certInput', 'certName')">
+                    </div>
+                </div>
 
                 <div class="form-group">
                     <label>
@@ -959,7 +959,7 @@
                     </label>
                     <div class="file-drop-zone" onclick="document.getElementById('prevInput').click()">
                         <span>Optional document</span>
-                        <p id="prevName">Click or tap to upload</p>
+                        <p id="prevName">Tap to upload document</p>
                         <input type="file" id="prevInput" accept=".pdf,image/*" onchange="updateFileName('prevInput', 'prevName')">
                     </div>
                 </div>
@@ -980,7 +980,7 @@
         <!-- SCREEN 2: PAYMENT GATEWAY -->
         <div id="screen2" class="form-body form-section hidden">
             <div class="payment-box">
-                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 4px;">Payable Fee Amount</p>
+                <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 2px;">Payable Fee Amount</p>
                 <div class="fee-display" id="displayFeeAmount">₹0.00</div>
                 
                 <div class="timer-badge" id="timerBadge">
@@ -989,7 +989,7 @@
                 </div>
 
                 <div style="margin-bottom: 12px;">
-                    <div style="font-size: 13px; font-weight: 600; color: var(--text-main);" id="payStudentNameDisplay">-</div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--text-main);" id="payStudentNameDisplay">-</div>
                     <div style="font-size: 12px; color: var(--text-secondary);" id="payFineArtsClassDisplay">-</div>
                 </div>
 
@@ -999,12 +999,10 @@
                 <div>
                     <span class="upi-caption">UPI ID: sdarpan128@oksbi</span>
                 </div>
-                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Scan with any UPI App (SBI Pay, Google Pay, PhonePe, Paytm)</p>
+                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 16px;">Scan with any UPI app or click below to pay</p>
                 
                 <div class="upi-apps-grid">
-                    <a id="gpayLink" href="#" class="upi-btn" target="_blank">Google Pay</a>
-                    <a id="phonepeLink" href="#" class="upi-btn" target="_blank">PhonePe</a>
-                    <a id="paytmLink" href="#" class="upi-btn" target="_blank">Paytm</a>
+                    <a id="upiAppLink" href="#" class="upi-btn" target="_blank">Pay via UPI App</a>
                 </div>
             </div>
 
@@ -1012,10 +1010,10 @@
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                        Upload Payment Proof (Screenshot / Receipt) *
+                        Upload Payment Proof (Screenshot) *
                     </label>
                     <div class="file-drop-zone" onclick="document.getElementById('proofInput').click()">
-                        <span>Click or tap to upload proof</span>
+                        <span>Tap to upload payment screenshot</span>
                         <p id="proofName">Mandatory to proceed</p>
                         <input type="file" id="proofInput" accept="image/*,.pdf" required onchange="updateFileName('proofInput', 'proofName')">
                     </div>
@@ -1043,8 +1041,8 @@
                         <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
                     </svg>
                 </div>
-                <h3 style="font-size: 20px; font-weight: 600; color: #34a853; margin-bottom: 4px;">Registration & Payment Successful!</h3>
-                <p style="font-size: 13px; color: var(--text-secondary);">Your application and payment proof have been successfully recorded.</p>
+                <h3 style="font-size: 19px; font-weight: 700; color: #047857; margin-bottom: 4px;">Payment Successful!</h3>
+                <p style="font-size: 12.5px; color: var(--text-secondary);">Your application has been successfully recorded.</p>
             </div>
 
             <!-- THERMAL RECEIPT CARD -->
@@ -1052,7 +1050,7 @@
                 <div class="receipt-top-title">EXAMINATION FEE RECEIPT</div>
                 <div class="receipt-top-subtitle">ANNUAL PRACTICAL FINE ARTS (PAINTING) EXAMINATION</div>
                 <div id="receiptSchool" class="receipt-school-name">Puthichitra School Of Fine Arts & Crafts</div>
-                <div class="receipt-session-line">Session 2026-27 | Darpan Sukla</div>
+                <div class="receipt-session-line">Session 2026-27</div>
                 <hr class="receipt-dashed-divider">
 
                 <div class="receipt-line-item">
@@ -1081,11 +1079,11 @@
                 </div>
                 <div class="receipt-line-item">
                     <span>Payment Mode:</span>
-                    <span style="color: #0056b3;">Online Payment Mode</span>
+                    <span style="color: #047857;">Online Payment Mode</span>
                 </div>
                 <div class="receipt-line-item">
                     <span>Payment Status:</span>
-                    <span style="color: #1b8a36; font-weight: 700;">VERIFIED / PAID</span>
+                    <span style="color: #059669; font-weight: 700;">VERIFIED / PAID</span>
                 </div>
 
                 <hr class="receipt-dashed-divider">
@@ -1123,21 +1121,21 @@
                 </div>
             </div>
 
-            <div style="font-size: 14px; font-weight: 600; color: var(--text-main); margin-top: 16px;">
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-top: 16px;">
                 Thank You for Your Payment!
             </div>
 
-            <div class="action-buttons" style="margin-top: 20px;">
+            <div class="action-buttons" style="margin-top: 18px;">
                 <button type="button" class="btn btn-primary" onclick="downloadReceiptImage()">
                     <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download Receipt (Image)
+                    Download Receipt Image
                 </button>
             </div>
         </div>
     </div>
 
     <footer>
-        Made by Darpan Sukla
+        Student Registration Portal
     </footer>
 
     <script>
@@ -1174,7 +1172,7 @@
                 const data = await response.text();
                 parseCSV(data);
             } catch (e) {
-                console.error("Failed to load fee structure CSV, using fallback fee table.", e);
+                console.error("Failed to load fee structure CSV from Sheet2 URL.", e);
             }
         }
 
@@ -1241,7 +1239,7 @@
         function setParentStatus(parentType, status) {
             const slider = document.getElementById(parentType + 'Slider');
             const group = document.getElementById(parentType + 'ToggleGroup');
-            const options = group.getElementsByClassName('apple-toggle-option');
+            const options = group.getElementsByClassName('green-toggle-option');
             const prefix = document.getElementById(parentType + 'Prefix');
             const statusInput = document.getElementById(parentType + 'Status');
 
@@ -1263,7 +1261,7 @@
         function setSex(selectedSex) {
             const slider = document.getElementById('sexSlider');
             const group = document.getElementById('sexToggleGroup');
-            const options = group.getElementsByClassName('apple-toggle-option');
+            const options = group.getElementsByClassName('green-toggle-option');
             const sexInput = document.getElementById('sex');
 
             sexInput.value = selectedSex;
@@ -1321,7 +1319,7 @@
             const textElement = document.getElementById(textId);
             if (input.files && input.files[0]) {
                 textElement.textContent = input.files[0].name;
-                textElement.style.fontWeight = "500";
+                textElement.style.fontWeight = "700";
                 textElement.style.color = "var(--text-main)";
             }
         }
@@ -1378,12 +1376,10 @@
             const payeeName = "Fine Arts School";
 
             const upiString = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
-            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiString)}`;
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiString)}`;
             document.getElementById('dynamicQR').src = qrApiUrl;
 
-            document.getElementById('gpayLink').href = `tez://upi/pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
-            document.getElementById('phonepeLink').href = `phonepe://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
-            document.getElementById('paytmLink').href = `paytmmp://pay?pa=${upiId}&pn=${encodeURIComponent(payeeName)}&am=${amount}&cu=INR&tn=${encodeURIComponent(remarks)}`;
+            document.getElementById('upiAppLink').href = upiString;
 
             switchScreen(2);
             startTimer();
@@ -1402,7 +1398,7 @@
         function generateBarcodeSVG(text) {
             const svg = document.getElementById('barcodeSvg');
             svg.innerHTML = '';
-            svg.setAttribute('viewBox', '0 0 220 50');
+            svg.setAttribute('viewBox', '0 0 200 44');
             
             let hash = 0;
             for (let i = 0; i < text.length; i++) {
@@ -1412,28 +1408,28 @@
             
             let currentX = 10;
             let rect1 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-            rect1.setAttribute('x', currentX); rect1.setAttribute('y', '5'); rect1.setAttribute('width', '2'); rect1.setAttribute('height', '35'); rect1.setAttribute('fill', '#111');
+            rect1.setAttribute('x', currentX); rect1.setAttribute('y', '4'); rect1.setAttribute('width', '2'); rect1.setAttribute('height', '30'); rect1.setAttribute('fill', '#111');
             svg.appendChild(rect1);
             currentX += 4;
 
-            for (let i = 0; i < 45; i++) {
+            for (let i = 0; i < 40; i++) {
                 const barWidth = (Math.abs(Math.sin(hash + i) * 10) % 3) + 1;
                 const spaceWidth = (Math.abs(Math.cos(hash * i) * 10) % 2) + 1;
                 
                 let rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
                 rect.setAttribute('x', currentX);
-                rect.setAttribute('y', '5');
+                rect.setAttribute('y', '4');
                 rect.setAttribute('width', barWidth);
-                rect.setAttribute('height', '35');
+                rect.setAttribute('height', '30');
                 rect.setAttribute('fill', '#111');
                 svg.appendChild(rect);
                 
                 currentX += barWidth + spaceWidth;
-                if (currentX > 210) break;
+                if (currentX > 190) break;
             }
 
             let rect2 = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-            rect2.setAttribute('x', '208'); rect2.setAttribute('y', '5'); rect2.setAttribute('width', '2'); rect2.setAttribute('height', '35'); rect2.setAttribute('fill', '#111');
+            rect2.setAttribute('x', '188'); rect2.setAttribute('y', '4'); rect2.setAttribute('width', '2'); rect2.setAttribute('height', '30'); rect2.setAttribute('fill', '#111');
             svg.appendChild(rect2);
         }
 
@@ -1573,7 +1569,7 @@
             document.getElementById('ageDisplay').textContent = "";
             document.getElementById('photoName').textContent = "No file chosen";
             document.getElementById('certName').textContent = "No file chosen";
-            document.getElementById('prevName').textContent = "Click or tap to upload";
+            document.getElementById('prevName').textContent = "Tap to upload document";
         }
     </script>
 </body>
