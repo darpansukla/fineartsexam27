@@ -261,6 +261,375 @@
             display: inline-block;
         }
 
+        /* DOCUMENT UPLOAD & CAMERA OPTIONS */
+        .upload-box-container {
+            border: 2px dashed rgba(16, 185, 129, 0.35);
+            border-radius: var(--radius-sm);
+            padding: 14px 12px;
+            background-color: rgba(238, 247, 242, 0.6);
+            box-shadow: inset 0 2px 6px rgba(16, 185, 129, 0.03);
+            transition: var(--transition-smooth);
+        }
+
+        .upload-box-container.has-file {
+            border-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.06);
+        }
+
+        .upload-choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .upload-choice-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 10px;
+            border-radius: 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: 1.5px solid var(--border-color);
+            user-select: none;
+        }
+
+        .upload-choice-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2.3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .btn-open-camera {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-green-hover) 100%);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-open-camera:active {
+            transform: scale(0.97);
+        }
+
+        .btn-open-gallery {
+            background: #ffffff;
+            color: var(--text-main);
+        }
+
+        .btn-open-gallery:hover {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.04);
+        }
+
+        .btn-open-gallery:active {
+            transform: scale(0.97);
+        }
+
+        .file-status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(16, 185, 129, 0.25);
+        }
+
+        .file-status-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .file-thumb-preview {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1.5px solid var(--accent-green);
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .file-status-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-clear-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        /* FULLSCREEN CAMERA MODAL WITH SILHOUETTE / DOCUMENT GUIDE OVERLAY */
+        .camera-modal {
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+
+        .camera-modal.active {
+            display: flex;
+        }
+
+        .camera-top-bar {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+
+        .camera-title-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .camera-modal-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .camera-modal-subtitle {
+            font-size: 11.5px;
+            color: #a7f3d0;
+            margin-top: 2px;
+        }
+
+        .camera-close-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .camera-viewport {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #090d0b;
+        }
+
+        #cameraVideo,
+        #cameraCapturedImg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #cameraCapturedImg {
+            display: none;
+        }
+
+        .camera-guide-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        /* Human Face & Shoulders Silhouette Guide for Passport Photo */
+        .passport-guide-wrapper {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .passport-frame-box {
+            position: relative;
+            width: 240px;
+            height: 300px;
+            border: 2.5px dashed #10b981;
+            border-radius: 22px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .passport-silhouette-svg {
+            width: 220px;
+            height: 275px;
+            opacity: 0.85;
+        }
+
+        /* Document Frame Guide for Birth Certificate & Marksheet */
+        .doc-guide-wrapper {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .doc-frame-box {
+            position: relative;
+            width: 84%;
+            max-width: 340px;
+            aspect-ratio: 3 / 4;
+            border: 2.5px dashed #10b981;
+            border-radius: 18px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc-corner {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            border-color: #34d399;
+            border-style: solid;
+        }
+        .doc-corner.tl { top: -3px; left: -3px; border-width: 4px 0 0 4px; border-top-left-radius: 16px; }
+        .doc-corner.tr { top: -3px; right: -3px; border-width: 4px 4px 0 0; border-top-right-radius: 16px; }
+        .doc-corner.bl { bottom: -3px; left: -3px; border-width: 0 0 4px 4px; border-bottom-left-radius: 16px; }
+        .doc-corner.br { bottom: -3px; right: -3px; border-width: 0 4px 4px 0; border-bottom-right-radius: 16px; }
+
+        .guide-instruction-pill {
+            margin-top: 14px;
+            background: rgba(17, 34, 23, 0.85);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #ecfdf5;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .camera-bottom-bar {
+            position: relative;
+            z-index: 10;
+            padding: 18px 20px 26px 20px;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.65) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .shutter-btn {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            border: 4px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .shutter-btn:active {
+            transform: scale(0.92);
+        }
+
+        .shutter-btn-inner {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .cam-switch-btn {
+            position: absolute;
+            right: 24px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .cam-review-actions {
+            display: none;
+            width: 100%;
+            gap: 12px;
+        }
+
+        .cam-action-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .cam-retake-btn {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cam-use-btn {
+            background: #10b981;
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+        }
+
         .file-drop-zone {
             border: 2px dashed rgba(16, 185, 129, 0.35);
             border-radius: var(--radius-sm);
@@ -698,6 +1067,81 @@
         <p id="loadingStatusText" style="font-size: 14px; font-weight: 700; color: var(--text-main);">Please wait Uploading Files..</p>
     </div>
 
+    <!-- CAMERA CAPTURE MODAL WITH FACE & DOCUMENT GUIDES -->
+    <div class="camera-modal" id="cameraModal">
+        <div class="camera-top-bar">
+            <div class="camera-title-box">
+                <span class="camera-modal-title" id="cameraModalTitle">Capture Photo</span>
+                <span class="camera-modal-subtitle" id="cameraModalSubtitle">Align inside the guide frame</span>
+            </div>
+            <button type="button" class="camera-close-btn" onclick="closeCameraModal()" aria-label="Close Camera">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+
+        <div class="camera-viewport">
+            <video id="cameraVideo" autoplay playsinline muted></video>
+            <img id="cameraCapturedImg" alt="Captured Preview">
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+
+            <div class="camera-guide-overlay" id="cameraGuideOverlay">
+                <!-- Human Face & Shoulders Silhouette Guide for Passport Photo -->
+                <div class="passport-guide-wrapper" id="passportGuide">
+                    <div class="passport-frame-box">
+                        <svg class="passport-silhouette-svg" viewBox="0 0 220 275" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Head Oval Guide -->
+                            <ellipse cx="110" cy="108" rx="54" ry="70" stroke="#34d399" stroke-width="3" stroke-dasharray="8 6" fill="rgba(16, 185, 129, 0.06)"/>
+                            <!-- Eye Level Line -->
+                            <line x1="66" y1="102" x2="154" y2="102" stroke="rgba(52, 211, 153, 0.55)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Center Vertical Axis -->
+                            <line x1="110" y1="30" x2="110" y2="185" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <!-- Neck & Shoulders Silhouette -->
+                            <path d="M84 172 L84 196 C52 204 24 226 16 275 L204 275 C196 226 168 204 136 196 L136 172" stroke="#34d399" stroke-width="3" stroke-dasharray="8 6" fill="rgba(16, 185, 129, 0.08)" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="guide-instruction-pill">Place student's face & shoulders inside the outline</div>
+                </div>
+
+                <!-- Document Frame Guide for Birth Certificate & Mark Sheet -->
+                <div class="doc-guide-wrapper" id="docGuide">
+                    <div class="doc-frame-box">
+                        <div class="doc-corner tl"></div>
+                        <div class="doc-corner tr"></div>
+                        <div class="doc-corner bl"></div>
+                        <div class="doc-corner br"></div>
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="rgba(52, 211, 153, 0.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="guide-instruction-pill" id="docGuideText">Align all 4 corners of the document inside the box</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="camera-bottom-bar">
+            <button type="button" class="shutter-btn" id="shutterBtn" onclick="captureCameraPhoto()" aria-label="Capture Photo">
+                <div class="shutter-btn-inner"></div>
+            </button>
+            <button type="button" class="cam-switch-btn" id="switchCamBtn" onclick="toggleCameraFacing()" aria-label="Switch Camera">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg>
+            </button>
+
+            <div class="cam-review-actions" id="camReviewActions">
+                <button type="button" class="cam-action-btn cam-retake-btn" onclick="retakeCameraPhoto()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Retake
+                </button>
+                <button type="button" class="cam-action-btn cam-use-btn" onclick="confirmCameraPhoto()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    Use Photo
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div class="main-container">
         <div class="header-section">
             <h1 id="screenTitle">New Students Registration</h1>
@@ -929,39 +1373,87 @@
                     </select>
                 </div>
 
+                <!-- PASSPORT PHOTOGRAPH WITH BACK CAMERA + FACE GUIDE + GALLERY UPLOAD -->
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                         Passport Photograph *
                     </label>
-                    <div class="file-drop-zone" onclick="document.getElementById('photoInput').click()">
-                        <span>Tap to upload photo</span>
-                        <p id="photoName">No file chosen</p>
-                        <input type="file" id="photoInput" accept="image/*" required onchange="updateFileName('photoInput', 'photoName')">
+                    <div class="upload-box-container" id="photoBox">
+                        <div class="upload-choice-grid">
+                            <button type="button" class="upload-choice-btn btn-open-camera" onclick="openCameraWithGuide('photo')">
+                                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Open Camera
+                            </button>
+                            <button type="button" class="upload-choice-btn btn-open-gallery" onclick="document.getElementById('photoInput').click()">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                From Gallery
+                            </button>
+                        </div>
+                        <div class="file-status-row">
+                            <div class="file-status-info">
+                                <img id="photoThumb" class="file-thumb-preview" alt="Photo Preview">
+                                <p class="file-status-text" id="photoName">No photo chosen</p>
+                            </div>
+                            <button type="button" class="file-clear-btn" id="photoClearBtn" onclick="clearFieldFile('photo')">Remove</button>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" onchange="handleGalleryFile('photo', this)">
                     </div>
                 </div>
 
+                <!-- BIRTH CERTIFICATE WITH BACK CAMERA + DOCUMENT GUIDE + GALLERY UPLOAD -->
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                         Birth Certificate *
                     </label>
-                    <div class="file-drop-zone" onclick="document.getElementById('certInput').click()">
-                        <span>Tap to upload certificate</span>
-                        <p id="certName">No file chosen</p>
-                        <input type="file" id="certInput" accept=".pdf,image/*" required onchange="updateFileName('certInput', 'certName')">
+                    <div class="upload-box-container" id="certBox">
+                        <div class="upload-choice-grid">
+                            <button type="button" class="upload-choice-btn btn-open-camera" onclick="openCameraWithGuide('cert')">
+                                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Open Camera
+                            </button>
+                            <button type="button" class="upload-choice-btn btn-open-gallery" onclick="document.getElementById('certInput').click()">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                From Gallery
+                            </button>
+                        </div>
+                        <div class="file-status-row">
+                            <div class="file-status-info">
+                                <img id="certThumb" class="file-thumb-preview" alt="Certificate Preview">
+                                <p class="file-status-text" id="certName">No file chosen</p>
+                            </div>
+                            <button type="button" class="file-clear-btn" id="certClearBtn" onclick="clearFieldFile('cert')">Remove</button>
+                        </div>
+                        <input type="file" id="certInput" accept=".pdf,image/*" onchange="handleGalleryFile('cert', this)">
                     </div>
                 </div>
 
+                <!-- PREVIOUS MARK SHEET / CERTIFICATE WITH BACK CAMERA + DOCUMENT GUIDE + GALLERY UPLOAD -->
                 <div class="form-group">
                     <label>
                         <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                         Previous Mark sheet / Certificate (If any)
                     </label>
-                    <div class="file-drop-zone" onclick="document.getElementById('prevInput').click()">
-                        <span>Optional document</span>
-                        <p id="prevName">Tap to upload document</p>
-                        <input type="file" id="prevInput" accept=".pdf,image/*" onchange="updateFileName('prevInput', 'prevName')">
+                    <div class="upload-box-container" id="prevBox">
+                        <div class="upload-choice-grid">
+                            <button type="button" class="upload-choice-btn btn-open-camera" onclick="openCameraWithGuide('prev')">
+                                <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                                Open Camera
+                            </button>
+                            <button type="button" class="upload-choice-btn btn-open-gallery" onclick="document.getElementById('prevInput').click()">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                From Gallery
+                            </button>
+                        </div>
+                        <div class="file-status-row">
+                            <div class="file-status-info">
+                                <img id="prevThumb" class="file-thumb-preview" alt="Document Preview">
+                                <p class="file-status-text" id="prevName">Optional document</p>
+                            </div>
+                            <button type="button" class="file-clear-btn" id="prevClearBtn" onclick="clearFieldFile('prev')">Remove</button>
+                        </div>
+                        <input type="file" id="prevInput" accept=".pdf,image/*" onchange="handleGalleryFile('prev', this)">
                     </div>
                 </div>
 
@@ -1151,6 +1643,19 @@
         let timeLeft = 600; 
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyUCrVHNFGnQ-E_q6oR8EsAyZqQ8wQs-xnkr8htS6Jso36Tm5Z3h4BM32PuLhzEKpBn/exec";
 
+        // Store captured/selected files for photo, birth cert, and previous mark sheet
+        const storedDocuments = {
+            photo: null,
+            cert: null,
+            prev: null
+        };
+
+        // Camera state variables
+        let activeCameraField = null;
+        let currentCameraStream = null;
+        let currentFacingMode = 'environment'; // Back camera default
+        let pendingCapturedDataUrl = null;
+
         window.addEventListener('DOMContentLoaded', async () => {
             const daySelect = document.getElementById('dobDay');
             for (let i = 1; i <= 31; i++) {
@@ -1331,6 +1836,232 @@
             }
         }
 
+        /* =========================================================
+           BACK CAMERA WITH FACE & DOCUMENT GUIDE OVERLAY FUNCTIONS
+           ========================================================= */
+        async function openCameraWithGuide(fieldKey) {
+            activeCameraField = fieldKey;
+            currentFacingMode = 'environment'; // Always start with back camera
+            pendingCapturedDataUrl = null;
+
+            const modal = document.getElementById('cameraModal');
+            const titleEl = document.getElementById('cameraModalTitle');
+            const subtitleEl = document.getElementById('cameraModalSubtitle');
+            const passportGuide = document.getElementById('passportGuide');
+            const docGuide = document.getElementById('docGuide');
+            const docGuideText = document.getElementById('docGuideText');
+
+            passportGuide.style.display = 'none';
+            docGuide.style.display = 'none';
+
+            if (fieldKey === 'photo') {
+                titleEl.textContent = 'Passport Photograph';
+                subtitleEl.textContent = 'Align student face inside the guide';
+                passportGuide.style.display = 'flex';
+            } else if (fieldKey === 'cert') {
+                titleEl.textContent = 'Birth Certificate';
+                subtitleEl.textContent = 'Keep document flat & clearly visible';
+                docGuideText.textContent = 'Align all 4 corners of Birth Certificate inside the box';
+                docGuide.style.display = 'flex';
+            } else if (fieldKey === 'prev') {
+                titleEl.textContent = 'Previous Mark Sheet / Certificate';
+                subtitleEl.textContent = 'Keep document flat & clearly visible';
+                docGuideText.textContent = 'Align all 4 corners of Mark Sheet / Certificate inside the box';
+                docGuide.style.display = 'flex';
+            }
+
+            resetCameraReviewUI();
+            modal.classList.add('active');
+            await startCameraStream();
+        }
+
+        async function startCameraStream() {
+            stopCameraStream();
+            const video = document.getElementById('cameraVideo');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Direct camera access is not supported on this browser. Please select from gallery.');
+                closeCameraModal();
+                return;
+            }
+
+            try {
+                // Request back camera (environment) with high resolution
+                const constraints = {
+                    video: {
+                        facingMode: { ideal: currentFacingMode },
+                        width: { ideal: 1920 },
+                        height: { ideal: 1080 }
+                    },
+                    audio: false
+                };
+                currentCameraStream = await navigator.mediaDevices.getUserMedia(constraints);
+                video.srcObject = currentCameraStream;
+                await video.play();
+            } catch (err) {
+                try {
+                    // Fallback to any available video camera if ideal environment constraint fails
+                    currentCameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    video.srcObject = currentCameraStream;
+                    await video.play();
+                } catch (fallbackErr) {
+                    console.error('Camera permission error:', fallbackErr);
+                    alert('Unable to access camera. Please allow camera permission or use "From Gallery".');
+                    closeCameraModal();
+                }
+            }
+        }
+
+        function stopCameraStream() {
+            if (currentCameraStream) {
+                currentCameraStream.getTracks().forEach(track => track.stop());
+                currentCameraStream = null;
+            }
+        }
+
+        async function toggleCameraFacing() {
+            currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+            await startCameraStream();
+        }
+
+        function resetCameraReviewUI() {
+            const video = document.getElementById('cameraVideo');
+            const img = document.getElementById('cameraCapturedImg');
+            const guideOverlay = document.getElementById('cameraGuideOverlay');
+            const shutterBtn = document.getElementById('shutterBtn');
+            const switchBtn = document.getElementById('switchCamBtn');
+            const reviewActions = document.getElementById('camReviewActions');
+
+            video.style.display = 'block';
+            img.style.display = 'none';
+            guideOverlay.style.display = 'flex';
+            shutterBtn.style.display = 'flex';
+            switchBtn.style.display = 'flex';
+            reviewActions.style.display = 'none';
+        }
+
+        function captureCameraPhoto() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('cameraCanvas');
+            const img = document.getElementById('cameraCapturedImg');
+
+            if (!video.videoWidth || !video.videoHeight) return;
+
+            // Crop to match the guide area cleanly
+            const vw = video.videoWidth;
+            const vh = video.videoHeight;
+
+            if (activeCameraField === 'photo') {
+                // 3:4 portrait passport crop centered on the face guide
+                const targetAspect = 3 / 4;
+                let cropW = vw;
+                let cropH = vh;
+                if (vw / vh > targetAspect) {
+                    cropW = Math.round(vh * targetAspect);
+                } else {
+                    cropH = Math.round(vw / targetAspect);
+                }
+                const sx = Math.round((vw - cropW) / 2);
+                const sy = Math.round((vh - cropH) / 2);
+
+                canvas.width = 900;
+                canvas.height = 1200;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
+            } else {
+                // Full high-res document capture
+                canvas.width = vw;
+                canvas.height = vh;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, vw, vh);
+            }
+
+            pendingCapturedDataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            img.src = pendingCapturedDataUrl;
+
+            video.style.display = 'none';
+            img.style.display = 'block';
+            document.getElementById('cameraGuideOverlay').style.display = 'none';
+            document.getElementById('shutterBtn').style.display = 'none';
+            document.getElementById('switchCamBtn').style.display = 'none';
+            document.getElementById('camReviewActions').style.display = 'flex';
+        }
+
+        function retakeCameraPhoto() {
+            pendingCapturedDataUrl = null;
+            resetCameraReviewUI();
+        }
+
+        function confirmCameraPhoto() {
+            if (!pendingCapturedDataUrl || !activeCameraField) return;
+
+            const labels = {
+                photo: 'Passport_Photo_Captured.jpg',
+                cert: 'Birth_Certificate_Captured.jpg',
+                prev: 'Previous_Marksheet_Captured.jpg'
+            };
+
+            storedDocuments[activeCameraField] = pendingCapturedDataUrl;
+            document.getElementById(activeCameraField + 'Input').value = '';
+            setDocumentPreviewUI(activeCameraField, labels[activeCameraField], pendingCapturedDataUrl);
+            closeCameraModal();
+        }
+
+        function closeCameraModal() {
+            stopCameraStream();
+            document.getElementById('cameraModal').classList.remove('active');
+            activeCameraField = null;
+            pendingCapturedDataUrl = null;
+        }
+
+        async function handleGalleryFile(fieldKey, inputEl) {
+            if (inputEl.files && inputEl.files[0]) {
+                const file = inputEl.files[0];
+                const base64Data = await fileToBase64(file);
+                storedDocuments[fieldKey] = base64Data;
+                const thumbSrc = file.type.startsWith('image/') ? base64Data : null;
+                setDocumentPreviewUI(fieldKey, file.name, thumbSrc);
+            }
+        }
+
+        function setDocumentPreviewUI(fieldKey, displayName, thumbSrc) {
+            const box = document.getElementById(fieldKey + 'Box');
+            const nameEl = document.getElementById(fieldKey + 'Name');
+            const thumbEl = document.getElementById(fieldKey + 'Thumb');
+            const clearBtn = document.getElementById(fieldKey + 'ClearBtn');
+
+            box.classList.add('has-file');
+            nameEl.textContent = displayName;
+            nameEl.style.fontWeight = '700';
+            nameEl.style.color = 'var(--text-main)';
+            clearBtn.style.display = 'inline-block';
+
+            if (thumbSrc) {
+                thumbEl.src = thumbSrc;
+                thumbEl.style.display = 'block';
+            } else {
+                thumbEl.style.display = 'none';
+            }
+        }
+
+        function clearFieldFile(fieldKey) {
+            const defaultTexts = {
+                photo: 'No photo chosen',
+                cert: 'No file chosen',
+                prev: 'Optional document'
+            };
+
+            storedDocuments[fieldKey] = null;
+            document.getElementById(fieldKey + 'Input').value = '';
+            document.getElementById(fieldKey + 'Box').classList.remove('has-file');
+            const nameEl = document.getElementById(fieldKey + 'Name');
+            nameEl.textContent = defaultTexts[fieldKey];
+            nameEl.style.fontWeight = '400';
+            nameEl.style.color = 'var(--text-secondary)';
+            document.getElementById(fieldKey + 'Thumb').style.display = 'none';
+            document.getElementById(fieldKey + 'ClearBtn').style.display = 'none';
+        }
+
         function switchScreen(screenNum) {
             document.getElementById('screen1').classList.add('hidden');
             document.getElementById('screen2').classList.add('hidden');
@@ -1368,6 +2099,16 @@
 
         function goToScreen2(event) {
             event.preventDefault();
+
+            // Validate required Passport Photograph & Birth Certificate (either camera or gallery)
+            if (!storedDocuments.photo) {
+                alert("Please capture or upload Passport Photograph before proceeding.");
+                return;
+            }
+            if (!storedDocuments.cert) {
+                alert("Please capture or upload Birth Certificate before proceeding.");
+                return;
+            }
 
             const school = document.getElementById('institution').value;
             const studentName = document.getElementById('studentName').value;
@@ -1504,13 +2245,9 @@
             document.getElementById('loadingStatusText').textContent = "Please wait Uploading Files..";
 
             try {
-                const photoFile = document.getElementById('photoInput').files[0];
-                const certFile = document.getElementById('certInput').files[0];
-                const prevFile = document.getElementById('prevInput').files[0];
-
-                const photoBase64 = await fileToBase64(photoFile);
-                const certBase64 = await fileToBase64(certFile);
-                const prevBase64 = await fileToBase64(prevFile);
+                const photoBase64 = storedDocuments.photo;
+                const certBase64 = storedDocuments.cert;
+                const prevBase64 = storedDocuments.prev;
                 const proofBase64 = proofFile ? await fileToBase64(proofFile) : null;
 
                 const payload = {
@@ -1607,9 +2344,9 @@
             setParentStatus('mother', 'alive');
             setSex('Male');
             document.getElementById('ageDisplay').textContent = "";
-            document.getElementById('photoName').textContent = "No file chosen";
-            document.getElementById('certName').textContent = "No file chosen";
-            document.getElementById('prevName').textContent = "Tap to upload document";
+            clearFieldFile('photo');
+            clearFieldFile('cert');
+            clearFieldFile('prev');
         }
     </script>
 </body>
